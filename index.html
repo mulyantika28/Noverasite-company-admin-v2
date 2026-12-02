@@ -157,54 +157,45 @@ function reportPage(){
   URL.revokeObjectURL(url);
  };
 }
- function settingsPage(){
+ 
+     function settingsPage(){
  const settings=(()=>{
   try{
    return JSON.parse(localStorage.getItem("noverasite_company_settings"))||{};
-  }catch(e){
-   return {};
-  }
+  }catch(e){return {};}
  })();
 
  $("content").innerHTML=`
   <div class="panel">
    <h2>Profil Perusahaan</h2>
    <p class="muted">Atur identitas resmi Noverasite.</p>
-
    <form id="companyForm">
     <div class="formgrid">
      <div class="field">
       <label>Nama Perusahaan</label>
       <input id="coName" value="${safe(settings.name||"Noverasite")}" required>
      </div>
-
      <div class="field">
       <label>Slogan Perusahaan</label>
       <input id="coSlogan" value="${safe(settings.slogan||"Solusi Administrasi Digital untuk UMKM")}">
      </div>
-
      <div class="field">
       <label>Nomor WhatsApp</label>
       <input id="coPhone" type="tel" value="${safe(settings.phone||"")}" placeholder="08xxxxxxxxxx">
      </div>
-
      <div class="field">
       <label>Email Perusahaan</label>
       <input id="coEmail" type="email" value="${safe(settings.email||"")}" placeholder="email@contoh.com">
      </div>
     </div>
-
     <div class="field">
      <label>Alamat Perusahaan</label>
-     <textarea id="coAddress" placeholder="Masukkan alamat perusahaan">${safe(settings.address||"")}</textarea>
+     <textarea id="coAddress">${safe(settings.address||"")}</textarea>
     </div>
-
     <div class="field">
      <label>URL Logo Perusahaan</label>
      <input id="coLogo" type="url" value="${safe(settings.logo||"")}" placeholder="https://alamat-logo.com/logo.png">
-     <small class="muted">Masukkan tautan gambar logo jika sudah tersedia.</small>
     </div>
-
     <button class="primary" type="submit">Simpan Pengaturan</button>
    </form>
   </div>
@@ -223,14 +214,24 @@ function reportPage(){
   </div>
 
   <div class="panel">
+   <h2>Backup & Restore Data</h2>
+   <p class="muted">Simpan salinan data klien, katalog produk, transaksi, stok, dan pengaturan perusahaan.</p>
+   <button class="primary" type="button" id="backupBtn">Download Backup Data</button>
+   <hr>
+   <p><b>Pulihkan Data</b></p>
+   <p class="muted">Pilih file backup Noverasite berformat JSON. Data yang sekarang tersimpan akan digantikan oleh data dari file tersebut.</p>
+   <input id="backupFile" type="file" accept=".json,application/json" style="display:none">
+   <button class="primary" type="button" id="restoreBtn">Pilih File Backup</button>
+  </div>
+
+  <div class="panel">
    <h2>Penyimpanan Data</h2>
-   <p class="muted">Data pengaturan tersimpan di browser perangkat ini. Data belum tersinkronisasi dengan perangkat anggota tim lainnya.</p>
+   <p class="muted">Data saat ini tersimpan di browser perangkat ini dan belum tersinkronisasi dengan perangkat anggota tim lainnya.</p>
   </div>
  `;
 
  $("companyForm").onsubmit=function(e){
   e.preventDefault();
-
   const data={
    name:$("coName").value.trim(),
    slogan:$("coSlogan").value.trim(),
@@ -239,7 +240,6 @@ function reportPage(){
    address:$("coAddress").value.trim(),
    logo:$("coLogo").value.trim()
   };
-
   localStorage.setItem("noverasite_company_settings",JSON.stringify(data));
   alert("Profil perusahaan berhasil disimpan!");
   settingsPage();
@@ -259,6 +259,78 @@ function reportPage(){
   $("logoPreview").innerHTML=url
    ? `<img src="${safe(url)}" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.textContent='Logo'">`
    : safe(($("coName").value||"N").substring(0,1).toUpperCase());
+ };
+
+ $("backupBtn").onclick=function(){
+  const backup={
+   app:"Noverasite Company Admin",
+   version:1,
+   createdAt:new Date().toISOString(),
+   data:{
+    clients:read("noverasite_clients"),
+    products:read("noverasite_products"),
+    transactions:read("noverasite_transactions"),
+    movements:read("noverasite_stock_movements"),
+    settings:settings
+   }
+  };
+
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="noverasite-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  alert("Backup Noverasite berhasil diunduh!");
+ };
+
+ $("restoreBtn").onclick=function(){
+  $("backupFile").click();
+ };
+
+ $("backupFile").onchange=function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  const reader=new FileReader();
+  reader.onload=function(){
+   try{
+    const backup=JSON.parse(reader.result);
+    const d=backup.data;
+
+    if(
+     backup.app!=="Noverasite Company Admin" ||
+     !d ||
+     !Array.isArray(d.clients) ||
+     !Array.isArray(d.products) ||
+     !Array.isArray(d.transactions) ||
+     !Array.isArray(d.movements) ||
+     !d.settings ||
+     typeof d.settings!=="object" ||
+     Array.isArray(d.settings)
+    ){
+     alert("File backup tidak valid atau bukan backup Noverasite.");
+     return;
+    }
+
+    if(!confirm("Pulihkan data dari backup? Data yang sekarang tersimpan akan digantikan."))return;
+
+    localStorage.setItem("noverasite_clients",JSON.stringify(d.clients));
+    localStorage.setItem("noverasite_products",JSON.stringify(d.products));
+    localStorage.setItem("noverasite_transactions",JSON.stringify(d.transactions));
+    localStorage.setItem("noverasite_stock_movements",JSON.stringify(d.movements));
+    localStorage.setItem("noverasite_company_settings",JSON.stringify(d.settings));
+
+    alert("Data berhasil dipulihkan. Halaman akan dimuat ulang.");
+    location.reload();
+   }catch(e){
+    alert("File tidak bisa dibaca. Pastikan file backup benar.");
+   }
+  };
+  reader.readAsText(file);
  };
 }
 function cancelEdit(type){if(type==="client")editClient=null;if(type==="product")editProduct=null;if(type==="transaction")editTransaction=null;render()}
