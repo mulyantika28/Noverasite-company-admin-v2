@@ -36,7 +36,8 @@ body{font-family:Arial,sans-serif;background:#f4f6fb;color:#202b3c}
 .page-intro{font-size:13px;color:#8290a2;margin:8px 0 20px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-.field input,.field select{width:100%;padding:12px;border:1px solid #dce2ea;border-radius:8px;font-size:14px;background:white}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dce2ea;border-radius:8px;font-size:14px;background:white;font-family:inherit}
+.field textarea{resize:vertical;min-height:85px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .btn{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold;font-size:13px}
 .primary{background:#167c80;color:white}
@@ -55,6 +56,7 @@ th{color:#78869a;background:#f8fafc}
 .row-actions button{padding:7px 9px;border:0;border-radius:6px;cursor:pointer;font-size:12px}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .quick button{padding:16px;background:#f5f8fb;border:1px solid #e7edf3;border-radius:10px;text-align:left;cursor:pointer;color:#26364a}
+.price{font-weight:bold;color:#167c80}
 footer{margin-top:35px;color:#9aa4b2;font-size:12px}
 @media(max-width:850px){.sidebar{width:190px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
@@ -104,7 +106,7 @@ footer{margin-top:35px;color:#9aa4b2;font-size:12px}
  <h3 class="section-title">Ringkasan Bisnis</h3>
  <div class="stats">
   <div class="stat"><p>Total Klien</p><strong id="totalKlien">0</strong><small>Data klien terdaftar</small></div>
-  <div class="stat"><p>Produk</p><strong>0</strong><small>Produk dalam katalog</small></div>
+  <div class="stat"><p>Produk dan Jasa</p><strong id="totalProduk">0</strong><small>Dalam katalog</small></div>
   <div class="stat"><p>Transaksi</p><strong>0</strong><small>Transaksi tercatat</small></div>
   <div class="stat"><p>Total Stok</p><strong>0</strong><small>Unit barang tersedia</small></div>
  </div>
@@ -122,68 +124,80 @@ footer{margin-top:35px;color:#9aa4b2;font-size:12px}
 <section class="page" id="klien">
  <h2>Manajemen Data Klien</h2>
  <p class="page-intro">Kelola informasi klien dan usaha yang menggunakan layanan Noverasite.</p>
-
  <div class="panel">
   <h3 id="formTitle">Tambah Klien Baru</h3>
   <form id="clientForm">
    <div class="form-grid">
-    <div class="field">
-     <label for="nama">Nama Klien *</label>
-     <input id="nama" required placeholder="Masukkan nama klien">
-    </div>
-    <div class="field">
-     <label for="usaha">Nama Usaha *</label>
-     <input id="usaha" required placeholder="Nama usaha klien">
-    </div>
-    <div class="field">
-     <label for="wa">Nomor WhatsApp</label>
-     <input id="wa" placeholder="08xxxxxxxxxx">
-    </div>
-    <div class="field">
-     <label for="layanan">Jenis Layanan</label>
+    <div class="field"><label for="nama">Nama Klien *</label><input id="nama" required placeholder="Nama klien"></div>
+    <div class="field"><label for="usaha">Nama Usaha *</label><input id="usaha" required placeholder="Nama usaha"></div>
+    <div class="field"><label for="wa">Nomor WhatsApp</label><input id="wa" placeholder="08xxxxxxxxxx"></div>
+    <div class="field"><label for="layanan">Jenis Layanan</label>
      <select id="layanan">
-      <option value="Administrasi">Administrasi</option>
-      <option value="Pencatatan Keuangan">Pencatatan Keuangan</option>
-      <option value="Manajemen Stok">Manajemen Stok</option>
-      <option value="Desain dan Promosi">Desain dan Promosi</option>
-      <option value="Layanan Lainnya">Layanan Lainnya</option>
+      <option>Administrasi</option><option>Pencatatan Keuangan</option><option>Manajemen Stok</option><option>Desain dan Promosi</option><option>Layanan Lainnya</option>
      </select>
     </div>
-    <div class="field">
-     <label for="status">Status Klien</label>
-     <select id="status">
-      <option value="Aktif">Aktif</option>
-      <option value="Proses">Proses</option>
-      <option value="Nonaktif">Nonaktif</option>
-     </select>
+    <div class="field"><label for="status">Status Klien</label>
+     <select id="status"><option>Aktif</option><option>Proses</option><option>Nonaktif</option></select>
     </div>
    </div>
    <div class="actions">
     <button class="btn primary" type="submit" id="saveButton">+ Simpan Klien</button>
-    <button class="btn secondary" type="button" id="cancelButton" onclick="resetForm()" hidden>Batal Edit</button>
+    <button class="btn secondary" type="button" id="cancelButton" onclick="resetClientForm()" hidden>Batal Edit</button>
    </div>
   </form>
  </div>
-
  <div class="panel">
   <h3>Daftar Klien</h3>
   <input class="search" id="searchClient" placeholder="Cari nama klien atau usaha...">
   <div class="table-wrap">
    <table>
-    <thead>
-     <tr>
-      <th>No.</th><th>Nama Klien</th><th>Nama Usaha</th>
-      <th>WhatsApp</th><th>Layanan</th><th>Status</th><th>Aksi</th>
-     </tr>
-    </thead>
+    <thead><tr><th>No.</th><th>Nama Klien</th><th>Nama Usaha</th><th>WhatsApp</th><th>Layanan</th><th>Status</th><th>Aksi</th></tr></thead>
     <tbody id="clientTable"></tbody>
    </table>
   </div>
-  <div id="emptyMessage" class="empty">Belum ada data klien. Silakan tambahkan klien baru.</div>
+  <div id="emptyMessage" class="empty">Belum ada data klien.</div>
  </div>
 </section>
 
-<section class="page" id="katalog"><div class="panel"><h2>Katalog Produk</h2><p class="page-intro">Modul katalog akan dikembangkan pada tahap berikutnya.</p></div></section>
+<section class="page" id="katalog">
+ <h2>Manajemen Katalog Produk</h2>
+ <p class="page-intro">Catat produk dan jasa yang ditawarkan oleh bisnis.</p>
+ <div class="panel">
+  <h3 id="productFormTitle">Tambah Produk atau Jasa</h3>
+  <form id="productForm">
+   <div class="form-grid">
+    <div class="field"><label for="productName">Nama Produk / Jasa *</label><input id="productName" required placeholder="Contoh: Jasa input data"></div>
+    <div class="field"><label for="productCategory">Kategori *</label>
+     <select id="productCategory">
+      <option value="Produk">Produk</option>
+      <option value="Jasa Administrasi">Jasa Administrasi</option>
+      <option value="Jasa Desain">Jasa Desain</option>
+      <option value="Jasa Digital">Jasa Digital</option>
+      <option value="Lainnya">Lainnya</option>
+     </select>
+    </div>
+    <div class="field"><label for="productPrice">Harga Jual (Rp) *</label><input id="productPrice" type="number" min="0" required placeholder="Contoh: 25000"></div>
+    <div class="field"><label for="productDescription">Deskripsi</label><textarea id="productDescription" placeholder="Keterangan produk atau jasa"></textarea></div>
+   </div>
+   <div class="actions">
+    <button class="btn primary" type="submit" id="saveProductButton">+ Simpan Produk</button>
+    <button class="btn secondary" type="button" id="cancelProductButton" onclick="resetProductForm()" hidden>Batal Edit</button>
+   </div>
+  </form>
+ </div>
+ <div class="panel">
+  <h3>Daftar Produk dan Jasa</h3>
+  <input class="search" id="searchProduct" placeholder="Cari nama produk atau kategori...">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>No.</th><th>Nama</th><th>Kategori</th><th>Harga Jual</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+    <tbody id="productTable"></tbody>
+   </table>
+  </div>
+  <div id="emptyProductMessage" class="empty">Belum ada produk atau jasa dalam katalog.</div>
+ </div>
+</section>
+
 <section class="page" id="transaksi"><div class="panel"><h2>Transaksi</h2><p class="page-intro">Modul transaksi akan dikembangkan pada tahap berikutnya.</p></div></section>
 <section class="page" id="stok"><div class="panel"><h2>Stok Barang</h2><p class="page-intro">Modul stok akan dikembangkan pada tahap berikutnya.</p></div></section>
 <section class="page" id="laporan"><div class="panel"><h2>Laporan Bisnis</h2><p class="page-intro">Modul laporan akan dikembangkan pada tahap berikutnya.</p></div></section>
@@ -194,28 +208,49 @@ footer{margin-top:35px;color:#9aa4b2;font-size:12px}
 </div>
 
 <script>
-let clients = [];
-let editingId = null;
+let clients=[];
+let products=[];
+let editingClientId=null;
+let editingProductId=null;
 
-try {
- clients = JSON.parse(localStorage.getItem('noverasite_clients')) || [];
- if (!Array.isArray(clients)) clients = [];
-} catch(e) {
- clients = [];
+function loadData(key){
+ try{
+  const data=JSON.parse(localStorage.getItem(key)||'[]');
+  return Array.isArray(data)?data:[];
+ }catch(e){return [];}
 }
+clients=loadData('noverasite_clients');
+products=loadData('noverasite_products');
 
 function saveData(){
  localStorage.setItem('noverasite_clients',JSON.stringify(clients));
+ localStorage.setItem('noverasite_products',JSON.stringify(products));
+}
+
+function escapeHTML(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function rupiah(value){
+ return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(value)||0);
+}
+
+function updateDashboard(){
+ document.getElementById('totalKlien').textContent=clients.length;
+ document.getElementById('totalProduk').textContent=products.length;
 }
 
 function showPage(id,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(button) button.classList.add('active');
+ if(button)button.classList.add('active');
  const titles={dashboard:'Dashboard',klien:'Data Klien',katalog:'Katalog Produk',transaksi:'Transaksi',stok:'Stok Barang',laporan:'Laporan Bisnis',pengaturan:'Pengaturan'};
  document.getElementById('pageTitle').textContent=titles[id];
- if(id==='klien') renderClients();
+ if(id==='klien')renderClients();
+ if(id==='katalog')renderProducts();
 }
 
 function quickPage(id){
@@ -224,49 +259,28 @@ function quickPage(id){
  showPage(id,buttons[index]);
 }
 
-function escapeHTML(value){
- return String(value ?? '').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function updateDashboard(){
- document.getElementById('totalKlien').textContent=clients.length;
-}
-
+/* DATA KLIEN */
 function renderClients(){
  const query=document.getElementById('searchClient').value.toLowerCase();
- const filtered=clients.filter(c=>
-  [c.nama,c.usaha,c.wa,c.layanan,c.status].join(' ').toLowerCase().includes(query)
- );
- const tbody=document.getElementById('clientTable');
- const empty=document.getElementById('emptyMessage');
-
- tbody.innerHTML=filtered.map((c,i)=>{
+ const filtered=clients.filter(c=>[c.nama,c.usaha,c.wa,c.layanan,c.status].join(' ').toLowerCase().includes(query));
+ document.getElementById('clientTable').innerHTML=filtered.map((c,i)=>{
   const statusClass=c.status==='Aktif'?'':c.status==='Proses'?'proses':'nonaktif';
   return `<tr>
-   <td>${i+1}</td>
-   <td>${escapeHTML(c.nama)}</td>
-   <td>${escapeHTML(c.usaha)}</td>
-   <td>${escapeHTML(c.wa || '-')}</td>
-   <td>${escapeHTML(c.layanan)}</td>
-   <td><span class="status ${statusClass}">${escapeHTML(c.status)}</span></td>
-   <td><div class="row-actions">
-    <button class="secondary" onclick="editClient('${c.id}')">Edit</button>
-    <button class="danger" onclick="deleteClient('${c.id}')">Hapus</button>
-   </div></td>
-  </tr>`;
+  <td>${i+1}</td><td>${escapeHTML(c.nama)}</td><td>${escapeHTML(c.usaha)}</td>
+  <td>${escapeHTML(c.wa||'-')}</td><td>${escapeHTML(c.layanan)}</td>
+  <td><span class="status ${statusClass}">${escapeHTML(c.status)}</span></td>
+  <td><div class="row-actions">
+  <button class="secondary" onclick="editClient('${c.id}')">Edit</button>
+  <button class="danger" onclick="deleteClient('${c.id}')">Hapus</button>
+  </div></td></tr>`;
  }).join('');
-
- empty.style.display=filtered.length?'none':'block';
- if(clients.length && !filtered.length) empty.textContent='Data klien tidak ditemukan.';
- else empty.textContent='Belum ada data klien. Silakan tambahkan klien baru.';
+ document.getElementById('emptyMessage').style.display=filtered.length?'none':'block';
+ document.getElementById('emptyMessage').textContent=clients.length?'Data klien tidak ditemukan.':'Belum ada data klien.';
  updateDashboard();
 }
 
-document.getElementById('clientForm').addEventListener('submit',function(e){
+document.getElementById('clientForm').addEventListener('submit',e=>{
  e.preventDefault();
-
  const data={
   nama:document.getElementById('nama').value.trim(),
   usaha:document.getElementById('usaha').value.trim(),
@@ -274,63 +288,116 @@ document.getElementById('clientForm').addEventListener('submit',function(e){
   layanan:document.getElementById('layanan').value,
   status:document.getElementById('status').value
  };
-
- if(!data.nama || !data.usaha){
-  alert('Nama klien dan nama usaha wajib diisi.');
-  return;
- }
-
- if(editingId){
-  const index=clients.findIndex(c=>c.id===editingId);
-  if(index!==-1) clients[index]={...clients[index],...data};
-  alert('Data klien berhasil diperbarui.');
+ if(editingClientId){
+  const i=clients.findIndex(c=>c.id===editingClientId);
+  if(i!==-1)clients[i]={...clients[i],...data};
  }else{
   clients.push({...data,id:String(Date.now())});
-  alert('Klien berhasil ditambahkan.');
  }
-
  saveData();
- resetForm();
+ resetClientForm();
  renderClients();
+ alert('Data klien berhasil disimpan.');
 });
 
 function editClient(id){
- const c=clients.find(item=>item.id===id);
- if(!c)return;
-
- editingId=id;
- document.getElementById('nama').value=c.nama;
- document.getElementById('usaha').value=c.usaha;
- document.getElementById('wa').value=c.wa;
- document.getElementById('layanan').value=c.layanan;
- document.getElementById('status').value=c.status;
+ const c=clients.find(x=>x.id===id);if(!c)return;
+ editingClientId=id;
+ ['nama','usaha','wa','layanan','status'].forEach(k=>document.getElementById(k).value=c[k]||'');
  document.getElementById('formTitle').textContent='Edit Data Klien';
  document.getElementById('saveButton').textContent='Simpan Perubahan';
  document.getElementById('cancelButton').hidden=false;
- document.getElementById('nama').focus();
  window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function deleteClient(id){
- const c=clients.find(item=>item.id===id);
- if(!c)return;
- if(!confirm('Yakin ingin menghapus data '+c.nama+'?'))return;
-
- clients=clients.filter(item=>item.id!==id);
- saveData();
- renderClients();
- if(editingId===id)resetForm();
+ const c=clients.find(x=>x.id===id);if(!c)return;
+ if(!confirm('Hapus data klien '+c.nama+'?'))return;
+ clients=clients.filter(x=>x.id!==id);
+ saveData();renderClients();
+ if(editingClientId===id)resetClientForm();
 }
-
-function resetForm(){
+function resetClientForm(){
  document.getElementById('clientForm').reset();
- editingId=null;
+ editingClientId=null;
  document.getElementById('formTitle').textContent='Tambah Klien Baru';
  document.getElementById('saveButton').textContent='+ Simpan Klien';
  document.getElementById('cancelButton').hidden=true;
 }
-
 document.getElementById('searchClient').addEventListener('input',renderClients);
+
+/* KATALOG PRODUK */
+function renderProducts(){
+ const query=document.getElementById('searchProduct').value.toLowerCase();
+ const filtered=products.filter(p=>[p.name,p.category,p.description].join(' ').toLowerCase().includes(query));
+ document.getElementById('productTable').innerHTML=filtered.map((p,i)=>`
+ <tr>
+  <td>${i+1}</td>
+  <td>${escapeHTML(p.name)}</td>
+  <td>${escapeHTML(p.category)}</td>
+  <td class="price">${rupiah(p.price)}</td>
+  <td>${escapeHTML(p.description||'-')}</td>
+  <td><div class="row-actions">
+   <button class="secondary" onclick="editProduct('${p.id}')">Edit</button>
+   <button class="danger" onclick="deleteProduct('${p.id}')">Hapus</button>
+  </div></td>
+ </tr>`).join('');
+ document.getElementById('emptyProductMessage').style.display=filtered.length?'none':'block';
+ document.getElementById('emptyProductMessage').textContent=products.length?'Produk tidak ditemukan.':'Belum ada produk atau jasa dalam katalog.';
+ updateDashboard();
+}
+
+document.getElementById('productForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const data={
+  name:document.getElementById('productName').value.trim(),
+  category:document.getElementById('productCategory').value,
+  price:Number(document.getElementById('productPrice').value),
+  description:document.getElementById('productDescription').value.trim()
+ };
+ if(!data.name||!Number.isFinite(data.price)||data.price<0){
+  alert('Periksa kembali nama dan harga produk.');
+  return;
+ }
+ if(editingProductId){
+  const i=products.findIndex(p=>p.id===editingProductId);
+  if(i!==-1)products[i]={...products[i],...data};
+ }else{
+  products.push({...data,id:String(Date.now())+Math.random().toString(16).slice(2)});
+ }
+ saveData();
+ resetProductForm();
+ renderProducts();
+ alert('Produk berhasil disimpan.');
+});
+
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ editingProductId=id;
+ document.getElementById('productName').value=p.name;
+ document.getElementById('productCategory').value=p.category;
+ document.getElementById('productPrice').value=p.price;
+ document.getElementById('productDescription').value=p.description||'';
+ document.getElementById('productFormTitle').textContent='Edit Produk atau Jasa';
+ document.getElementById('saveProductButton').textContent='Simpan Perubahan';
+ document.getElementById('cancelProductButton').hidden=false;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ if(!confirm('Hapus produk '+p.name+'?'))return;
+ products=products.filter(x=>x.id!==id);
+ saveData();renderProducts();
+ if(editingProductId===id)resetProductForm();
+}
+function resetProductForm(){
+ document.getElementById('productForm').reset();
+ editingProductId=null;
+ document.getElementById('productFormTitle').textContent='Tambah Produk atau Jasa';
+ document.getElementById('saveProductButton').textContent='+ Simpan Produk';
+ document.getElementById('cancelProductButton').hidden=true;
+}
+document.getElementById('searchProduct').addEventListener('input',renderProducts);
+
 updateDashboard();
 </script>
 </body>
