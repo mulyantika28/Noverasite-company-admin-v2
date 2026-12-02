@@ -157,7 +157,110 @@ function reportPage(){
   URL.revokeObjectURL(url);
  };
 }
-function settingsPage(){$("content").innerHTML=`<div class="panel"><h2>Pengaturan</h2><p class="muted">Noverasite Company Admin versi 3.0</p><p class="muted">Data tersimpan di browser pada perangkat ini dan belum tersinkronisasi antarperangkat. Simpan cadangan data secara berkala.</p></div>`}
+ function settingsPage(){
+ const settings=(()=>{
+  try{
+   return JSON.parse(localStorage.getItem("noverasite_company_settings"))||{};
+  }catch(e){
+   return {};
+  }
+ })();
+
+ $("content").innerHTML=`
+  <div class="panel">
+   <h2>Profil Perusahaan</h2>
+   <p class="muted">Atur identitas resmi Noverasite.</p>
+
+   <form id="companyForm">
+    <div class="formgrid">
+     <div class="field">
+      <label>Nama Perusahaan</label>
+      <input id="coName" value="${safe(settings.name||"Noverasite")}" required>
+     </div>
+
+     <div class="field">
+      <label>Slogan Perusahaan</label>
+      <input id="coSlogan" value="${safe(settings.slogan||"Solusi Administrasi Digital untuk UMKM")}">
+     </div>
+
+     <div class="field">
+      <label>Nomor WhatsApp</label>
+      <input id="coPhone" type="tel" value="${safe(settings.phone||"")}" placeholder="08xxxxxxxxxx">
+     </div>
+
+     <div class="field">
+      <label>Email Perusahaan</label>
+      <input id="coEmail" type="email" value="${safe(settings.email||"")}" placeholder="email@contoh.com">
+     </div>
+    </div>
+
+    <div class="field">
+     <label>Alamat Perusahaan</label>
+     <textarea id="coAddress" placeholder="Masukkan alamat perusahaan">${safe(settings.address||"")}</textarea>
+    </div>
+
+    <div class="field">
+     <label>URL Logo Perusahaan</label>
+     <input id="coLogo" type="url" value="${safe(settings.logo||"")}" placeholder="https://alamat-logo.com/logo.png">
+     <small class="muted">Masukkan tautan gambar logo jika sudah tersedia.</small>
+    </div>
+
+    <button class="primary" type="submit">Simpan Pengaturan</button>
+   </form>
+  </div>
+
+  <div class="panel">
+   <h2>Pratinjau Identitas</h2>
+   <div style="display:flex;align-items:center;gap:14px">
+    <div id="logoPreview" style="width:64px;height:64px;border-radius:12px;background:#e8efff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:22px;font-weight:bold;color:#3157a4">
+     ${safe((settings.name||"N").substring(0,1).toUpperCase())}
+    </div>
+    <div>
+     <h3 id="previewName">${safe(settings.name||"Noverasite")}</h3>
+     <p id="previewSlogan" class="muted">${safe(settings.slogan||"Solusi Administrasi Digital untuk UMKM")}</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h2>Penyimpanan Data</h2>
+   <p class="muted">Data pengaturan tersimpan di browser perangkat ini. Data belum tersinkronisasi dengan perangkat anggota tim lainnya.</p>
+  </div>
+ `;
+
+ $("companyForm").onsubmit=function(e){
+  e.preventDefault();
+
+  const data={
+   name:$("coName").value.trim(),
+   slogan:$("coSlogan").value.trim(),
+   phone:$("coPhone").value.trim(),
+   email:$("coEmail").value.trim(),
+   address:$("coAddress").value.trim(),
+   logo:$("coLogo").value.trim()
+  };
+
+  localStorage.setItem("noverasite_company_settings",JSON.stringify(data));
+  alert("Profil perusahaan berhasil disimpan!");
+  settingsPage();
+ };
+
+ $("coName").oninput=function(){
+  $("previewName").textContent=this.value||"Noverasite";
+  $("logoPreview").textContent=(this.value||"N").substring(0,1).toUpperCase();
+ };
+
+ $("coSlogan").oninput=function(){
+  $("previewSlogan").textContent=this.value;
+ };
+
+ $("coLogo").onchange=function(){
+  const url=this.value.trim();
+  $("logoPreview").innerHTML=url
+   ? `<img src="${safe(url)}" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.textContent='Logo'">`
+   : safe(($("coName").value||"N").substring(0,1).toUpperCase());
+ };
+}
 function cancelEdit(type){if(type==="client")editClient=null;if(type==="product")editProduct=null;if(type==="transaction")editTransaction=null;render()}
 render();
 </script>
