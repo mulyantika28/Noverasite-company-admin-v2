@@ -85,7 +85,78 @@ $("sDate").value=new Date().toISOString().slice(0,10);
 $("stockForm").onsubmit=e=>{e.preventDefault();let i=Number($("sProduct").value),p=products[i],qty=Number($("sQty").value),type=$("sType").value;if(!p||p.stock===null||p.stock===undefined)return alert("Pilih produk yang memiliki stok.");if(qty<1)return alert("Jumlah harus lebih dari nol.");if(type==="Stok keluar"&&qty>p.stock)return alert("Stok tidak mencukupi. Stok tersedia: "+p.stock);p.stock+=type==="Stok masuk"?qty:-qty;movements.push({date:$("sDate").value,productName:p.name,type,qty,note:$("sNote").value});render()};
 }
 function movementTable(){if(!movements.length)return '<div class="empty">Belum ada riwayat pergerakan stok.</div>';return `<div class="tablewrap"><table><tr><th>Tanggal</th><th>Produk</th><th>Jenis</th><th>Jumlah</th><th>Catatan</th></tr>${movements.slice().reverse().map(m=>`<tr><td>${safe(m.date)}</td><td>${safe(m.productName)}</td><td>${safe(m.type)}</td><td>${m.qty}</td><td>${safe(m.note||"-")}</td></tr>`).join("")}</table></div>`}
-function reportPage(){let paid=transactions.filter(t=>t.status==="Lunas").reduce((s,t)=>s+t.total,0),due=transactions.filter(t=>t.status==="Belum Lunas").reduce((s,t)=>s+t.total,0);$("content").innerHTML=`<div class="stats"><div class="stat"><small>Total Transaksi</small><strong>${transactions.length}</strong></div><div class="stat"><small>Uang Diterima</small><strong>${rupiah(paid)}</strong></div><div class="stat"><small>Piutang</small><strong>${rupiah(due)}</strong></div><div class="stat"><small>Riwayat Stok</small><strong>${movements.length}</strong></div></div><div class="panel"><h2>Laporan Transaksi</h2>${transactionTable(transactions,true)}</div><div class="panel"><h2>Laporan Stok</h2>${stockSummary()}</div>`}
+function reportPage(){
+ const monthNow=new Date().toISOString().slice(0,7);
+ const selected=window.reportMonth||monthNow;
+ const data=transactions.filter(t=>(t.date||"").slice(0,7)===selected);
+ const paid=data.filter(t=>t.status==="Lunas");
+ const unpaid=data.filter(t=>t.status==="Belum Lunas");
+ const omzet=paid.reduce((s,t)=>s+Number(t.total||0),0);
+ const piutang=unpaid.reduce((s,t)=>s+Number(t.total||0),0);
+ const units={};
+ data.forEach(t=>{
+  if(t.status==="Lunas"){
+   units[t.productName]=(units[t.productName]||0)+Number(t.qty||0);
+  }
+ });
+ const best=Object.entries(units).sort((a,b)=>b[1]-a[1])[0];
+ const escCSV=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+
+ $("content").innerHTML=`
+ <div class="panel">
+  <h2>Filter Periode Laporan</h2>
+  <div class="field">
+   <label>Pilih Bulan</label>
+   <input id="reportMonth" type="month" value="${selected}">
+  </div>
+  <button class="primary" onclick="applyReport()">Tampilkan Laporan</button>
+  <button class="secondary" onclick="exportReport()">Ekspor CSV</button>
+  <button class="secondary" onclick="window.print()">Cetak Laporan</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>Total Transaksi</small><strong>${data.length}</strong></div>
+  <div class="stat"><small>Omzet Lunas</small><strong>${rupiah(omzet)}</strong></div>
+  <div class="stat"><small>Piutang</small><strong>${rupiah(piutang)}</strong></div>
+  <div class="stat"><small>Transaksi Lunas</small><strong>${paid.length}</strong></div>
+ </div>
+ <div class="panel">
+  <h2>Produk Terlaris</h2>
+  ${best?`<strong>${safe(best[0])}</strong><p class="muted">Terjual ${best[1]} unit pada periode ini.</p>`:'<p class="empty">Belum ada penjualan lunas pada periode ini.</p>'}
+ </div>
+ <div class="panel">
+  <h2>Rincian Transaksi</h2>
+  ${transactionTable(data,true)}
+ </div>
+ <div class="panel">
+  <h2>Ringkasan Pembayaran</h2>
+  <p>Transaksi lunas: <strong>${paid.length}</strong></p>
+  <p>Transaksi belum lunas: <strong>${unpaid.length}</strong></p>
+  <p>Total uang diterima: <strong>${rupiah(omzet)}</strong></p>
+  <p>Total piutang: <strong>${rupiah(piutang)}</strong></p>
+ </div>`;
+
+ window.applyReport=function(){
+  window.reportMonth=$("reportMonth").value;
+  render();
+ };
+
+ window.exportReport=function(){
+  const rows=[
+   ["Nomor Transaksi","Tanggal","Klien","Produk","Jumlah","Harga Satuan","Total","Status","Metode Pembayaran"]
+  ];
+  data.forEach(t=>rows.push([
+   t.id,t.date,t.clientName,t.productName,t.qty,t.price,t.total,t.status,t.method
+  ]));
+  const csv="\uFEFF"+rows.map(r=>r.map(escCSV).join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="laporan-noverasite-"+selected+".csv";
+  a.click();
+  URL.revokeObjectURL(url);
+ };
+}
 function settingsPage(){$("content").innerHTML=`<div class="panel"><h2>Pengaturan</h2><p class="muted">Noverasite Company Admin versi 3.0</p><p class="muted">Data tersimpan di browser pada perangkat ini dan belum tersinkronisasi antarperangkat. Simpan cadangan data secara berkala.</p></div>`}
 function cancelEdit(type){if(type==="client")editClient=null;if(type==="product")editProduct=null;if(type==="transaction")editTransaction=null;render()}
 render();
