@@ -301,8 +301,9 @@ function settingsPage(){
   alert("Profil perusahaan berhasil disimpan!");
   settingsPage();
  };
-}
-function settingsPage(){
+ } 
+ 
+  Function settingsPage(){
  const s=(()=>{
   try{
    return JSON.parse(localStorage.getItem("noverasite_company_settings"))||{};
