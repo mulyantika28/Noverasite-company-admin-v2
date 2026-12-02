@@ -302,6 +302,70 @@ function settingsPage(){
   settingsPage();
  };
 }
+function settingsPage(){
+ const s=(()=>{
+  try{
+   return JSON.parse(localStorage.getItem("noverasite_company_settings"))||{};
+  }catch(e){return {};}
+ })();
+
+ $("content").innerHTML=`
+ <div class="panel">
+  <h2>Profil Perusahaan</h2>
+  <p class="muted">Pengaturan identitas Noverasite.</p>
+
+  <form id="companyForm">
+   <div class="field">
+    <label>Nama Perusahaan</label>
+    <input id="coName" value="${safe(s.name||"Noverasite")}" required>
+   </div>
+
+   <div class="field">
+    <label>Slogan</label>
+    <input id="coSlogan" value="${safe(s.slogan||"Solusi Administrasi Digital untuk UMKM")}">
+   </div>
+
+   <div class="field">
+    <label>Nomor WhatsApp</label>
+    <input id="coPhone" value="${safe(s.phone||"")}" placeholder="08xxxxxxxxxx">
+   </div>
+
+   <div class="field">
+    <label>Email</label>
+    <input id="coEmail" type="email" value="${safe(s.email||"")}">
+   </div>
+
+   <div class="field">
+    <label>Alamat Perusahaan</label>
+    <textarea id="coAddress">${safe(s.address||"")}</textarea>
+   </div>
+
+   <button class="primary" type="submit">Simpan Profil</button>
+  </form>
+ </div>
+
+ <div class="panel">
+  <h2>Informasi Penyimpanan</h2>
+  <p>Profil tersimpan di browser perangkat ini.</p>
+ </div>
+ `;
+
+ $("companyForm").onsubmit=function(e){
+  e.preventDefault();
+
+  const data={
+   name:$("coName").value.trim(),
+   slogan:$("coSlogan").value.trim(),
+   phone:$("coPhone").value.trim(),
+   email:$("coEmail").value.trim(),
+   address:$("coAddress").value.trim()
+  };
+
+  localStorage.setItem("noverasite_company_settings",JSON.stringify(data));
+  alert("Profil perusahaan berhasil disimpan!");
+  settingsPage();
+ };
+}
 function cancelEdit(type){if(type==="client")editClient=null;if(type==="product")editProduct=null;if(type==="transaction")editTransaction=null;render()}
 render();
 </script>
