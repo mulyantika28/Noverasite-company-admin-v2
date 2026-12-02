@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noverasite | Admin Dashboard</title>
+<title>Noverasite Admin</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f4f6fb;color:#202b3c}
@@ -16,7 +16,7 @@ body{font-family:Arial,sans-serif;background:#f4f6fb;color:#202b3c}
 .nav button{width:100%;border:0;background:transparent;color:#cbd5e1;padding:13px 12px;text-align:left;border-radius:9px;margin:3px 0;cursor:pointer;font-size:14px}
 .nav button:hover,.nav button.active{background:#2b3d59;color:white}
 .main{flex:1;min-width:0;padding:28px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
 .top h1{font-size:25px}
 .top p{font-size:13px;color:#8290a2;margin-top:6px}
 .profile{background:white;padding:11px 15px;border-radius:10px;font-size:13px}
@@ -29,36 +29,43 @@ body{font-family:Arial,sans-serif;background:#f4f6fb;color:#202b3c}
 .stat p{font-size:12px;color:#8390a2;margin-bottom:12px}
 .stat strong{font-size:24px}
 .stat small{display:block;color:#8793a3;margin-top:8px}
-.panel{background:white;padding:22px;border-radius:13px;border:1px solid #e9edf3;margin-top:20px}
-.panel h3{font-size:16px;margin-bottom:10px}
-.panel p{font-size:13px;color:#8390a2;line-height:1.7}
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.quick button{padding:16px;background:#f5f8fb;border:1px solid #e7edf3;border-radius:10px;text-align:left;cursor:pointer;color:#26364a}
-.quick button:hover{background:#e9f5f4}
 .page{display:none}
 .page.active{display:block}
-.page-placeholder{background:white;border-radius:13px;padding:25px;margin-top:20px}
-.page-placeholder p{color:#8491a3;font-size:14px;margin-top:10px}
+.panel{background:white;padding:22px;border-radius:13px;border:1px solid #e9edf3;margin-top:20px}
+.panel h3{font-size:17px;margin-bottom:16px}
+.page-intro{font-size:13px;color:#8290a2;margin:8px 0 20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #dce2ea;border-radius:8px;font-size:14px;background:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold;font-size:13px}
+.primary{background:#167c80;color:white}
+.secondary{background:#e9edf3;color:#344054}
+.danger{background:#fff0f0;color:#bd3333}
+.search{width:100%;padding:12px;border:1px solid #dce2ea;border-radius:8px;margin-bottom:15px;font-size:14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:13px 11px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
+th{color:#78869a;background:#f8fafc}
+.status{padding:5px 9px;border-radius:20px;background:#e6f5ed;color:#16834b;font-size:11px}
+.status.proses{background:#fff4dc;color:#9b6b0c}
+.status.nonaktif{background:#f0f0f0;color:#777}
+.empty{text-align:center;color:#8a95a5;padding:28px}
+.row-actions{display:flex;gap:6px}
+.row-actions button{padding:7px 9px;border:0;border-radius:6px;cursor:pointer;font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.quick button{padding:16px;background:#f5f8fb;border:1px solid #e7edf3;border-radius:10px;text-align:left;cursor:pointer;color:#26364a}
 footer{margin-top:35px;color:#9aa4b2;font-size:12px}
-@media(max-width:850px){
- .sidebar{width:190px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media(max-width:850px){.sidebar{width:190px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
- .app{display:block}
- .sidebar{width:100%;padding:16px}
- .sub{margin-bottom:15px}
- .nav{display:flex;overflow-x:auto;gap:5px}
- .nav-title{display:none}
- .nav button{white-space:nowrap;width:auto;flex-shrink:0}
- .main{padding:17px}
- .top h1{font-size:20px}
- .profile{display:none}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .stat{padding:14px}
- .stat strong{font-size:20px}
- .quick{grid-template-columns:1fr}
+.app{display:block}.sidebar{width:100%;padding:16px}
+.sub{margin-bottom:15px}.nav{display:flex;overflow-x:auto;gap:5px}
+.nav-title{display:none}.nav button{white-space:nowrap;width:auto;flex-shrink:0}
+.main{padding:17px}.top h1{font-size:20px}.profile{display:none}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{padding:14px}.stat strong{font-size:20px}
+.quick{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}
+.panel{padding:15px}
 }
 </style>
 </head>
@@ -81,61 +88,250 @@ footer{margin-top:35px;color:#9aa4b2;font-size:12px}
 </aside>
 
 <main class="main">
- <header class="top">
-  <div>
-   <h1 id="pageTitle">Dashboard</h1>
-   <p>Ringkasan administrasi bisnis Noverasite</p>
-  </div>
-  <div class="profile">Admin Noverasite</div>
- </header>
+<header class="top">
+ <div>
+  <h1 id="pageTitle">Dashboard</h1>
+  <p>Ringkasan administrasi bisnis Noverasite</p>
+ </div>
+ <div class="profile">Admin Noverasite</div>
+</header>
 
- <section class="page active" id="dashboard">
-  <div class="welcome">
-   <h2>Selamat Datang di Noverasite!</h2>
-   <p>Kelola administrasi bisnis dengan lebih mudah, rapi, dan efisien.</p>
+<section class="page active" id="dashboard">
+ <div class="welcome">
+  <h2>Selamat Datang di Noverasite!</h2>
+  <p>Kelola administrasi bisnis dengan lebih mudah, rapi, dan efisien.</p>
+ </div>
+ <h3 class="section-title">Ringkasan Bisnis</h3>
+ <div class="stats">
+  <div class="stat"><p>Total Klien</p><strong id="totalKlien">0</strong><small>Data klien terdaftar</small></div>
+  <div class="stat"><p>Produk</p><strong>0</strong><small>Produk dalam katalog</small></div>
+  <div class="stat"><p>Transaksi</p><strong>0</strong><small>Transaksi tercatat</small></div>
+  <div class="stat"><p>Total Stok</p><strong>0</strong><small>Unit barang tersedia</small></div>
+ </div>
+ <div class="panel">
+  <h3>Akses Cepat</h3>
+  <p class="page-intro">Pilih menu untuk mulai mengelola bisnis.</p>
+  <div class="quick">
+   <button onclick="quickPage('klien')">♙<br><br>Kelola Data Klien</button>
+   <button onclick="quickPage('katalog')">▦<br><br>Kelola Katalog</button>
+   <button onclick="quickPage('transaksi')">⇄<br><br>Catat Transaksi</button>
   </div>
-  <h3 class="section-title">Ringkasan Bisnis</h3>
-  <div class="stats">
-   <div class="stat"><p>Total Klien</p><strong id="totalKlien">0</strong><small>Data klien terdaftar</small></div>
-   <div class="stat"><p>Produk</p><strong id="totalProduk">0</strong><small>Produk dalam katalog</small></div>
-   <div class="stat"><p>Transaksi</p><strong id="totalTransaksi">0</strong><small>Transaksi tercatat</small></div>
-   <div class="stat"><p>Total Stok</p><strong id="totalStok">0</strong><small>Unit barang tersedia</small></div>
-  </div>
-  <div class="panel">
-   <h3>Akses Cepat</h3>
-   <p>Pilih menu untuk mulai mengelola administrasi bisnis.</p>
-   <div class="quick">
-    <button onclick="quickPage('klien')">♙<br><br>Kelola Data Klien</button>
-    <button onclick="quickPage('katalog')">▦<br><br>Kelola Katalog</button>
-    <button onclick="quickPage('transaksi')">⇄<br><br>Catat Transaksi</button>
+ </div>
+</section>
+
+<section class="page" id="klien">
+ <h2>Manajemen Data Klien</h2>
+ <p class="page-intro">Kelola informasi klien dan usaha yang menggunakan layanan Noverasite.</p>
+
+ <div class="panel">
+  <h3 id="formTitle">Tambah Klien Baru</h3>
+  <form id="clientForm">
+   <div class="form-grid">
+    <div class="field">
+     <label for="nama">Nama Klien *</label>
+     <input id="nama" required placeholder="Masukkan nama klien">
+    </div>
+    <div class="field">
+     <label for="usaha">Nama Usaha *</label>
+     <input id="usaha" required placeholder="Nama usaha klien">
+    </div>
+    <div class="field">
+     <label for="wa">Nomor WhatsApp</label>
+     <input id="wa" placeholder="08xxxxxxxxxx">
+    </div>
+    <div class="field">
+     <label for="layanan">Jenis Layanan</label>
+     <select id="layanan">
+      <option value="Administrasi">Administrasi</option>
+      <option value="Pencatatan Keuangan">Pencatatan Keuangan</option>
+      <option value="Manajemen Stok">Manajemen Stok</option>
+      <option value="Desain dan Promosi">Desain dan Promosi</option>
+      <option value="Layanan Lainnya">Layanan Lainnya</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="status">Status Klien</label>
+     <select id="status">
+      <option value="Aktif">Aktif</option>
+      <option value="Proses">Proses</option>
+      <option value="Nonaktif">Nonaktif</option>
+     </select>
+    </div>
    </div>
+   <div class="actions">
+    <button class="btn primary" type="submit" id="saveButton">+ Simpan Klien</button>
+    <button class="btn secondary" type="button" id="cancelButton" onclick="resetForm()" hidden>Batal Edit</button>
+   </div>
+  </form>
+ </div>
+
+ <div class="panel">
+  <h3>Daftar Klien</h3>
+  <input class="search" id="searchClient" placeholder="Cari nama klien atau usaha...">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>No.</th><th>Nama Klien</th><th>Nama Usaha</th>
+      <th>WhatsApp</th><th>Layanan</th><th>Status</th><th>Aksi</th>
+     </tr>
+    </thead>
+    <tbody id="clientTable"></tbody>
+   </table>
   </div>
- </section>
+  <div id="emptyMessage" class="empty">Belum ada data klien. Silakan tambahkan klien baru.</div>
+ </div>
+</section>
 
- <section class="page" id="klien"><div class="page-placeholder"><h2>Data Klien</h2><p>Modul pengelolaan data klien akan dikembangkan di tahap berikutnya.</p></div></section>
- <section class="page" id="katalog"><div class="page-placeholder"><h2>Katalog Produk</h2><p>Modul katalog produk akan dikembangkan di tahap berikutnya.</p></div></section>
- <section class="page" id="transaksi"><div class="page-placeholder"><h2>Transaksi</h2><p>Modul pencatatan transaksi akan dikembangkan di tahap berikutnya.</p></div></section>
- <section class="page" id="stok"><div class="page-placeholder"><h2>Stok Barang</h2><p>Modul persediaan barang akan dikembangkan di tahap berikutnya.</p></div></section>
- <section class="page" id="laporan"><div class="page-placeholder"><h2>Laporan Bisnis</h2><p>Modul laporan bisnis akan dikembangkan di tahap berikutnya.</p></div></section>
- <section class="page" id="pengaturan"><div class="page-placeholder"><h2>Pengaturan</h2><p>Modul pengaturan sistem akan dikembangkan di tahap berikutnya.</p></div></section>
+<section class="page" id="katalog"><div class="panel"><h2>Katalog Produk</h2><p class="page-intro">Modul katalog akan dikembangkan pada tahap berikutnya.</p></div></section>
+<section class="page" id="transaksi"><div class="panel"><h2>Transaksi</h2><p class="page-intro">Modul transaksi akan dikembangkan pada tahap berikutnya.</p></div></section>
+<section class="page" id="stok"><div class="panel"><h2>Stok Barang</h2><p class="page-intro">Modul stok akan dikembangkan pada tahap berikutnya.</p></div></section>
+<section class="page" id="laporan"><div class="panel"><h2>Laporan Bisnis</h2><p class="page-intro">Modul laporan akan dikembangkan pada tahap berikutnya.</p></div></section>
+<section class="page" id="pengaturan"><div class="panel"><h2>Pengaturan</h2><p class="page-intro">Modul pengaturan akan dikembangkan pada tahap berikutnya.</p></div></section>
 
- <footer>© 2026 Noverasite. Business Administration System.</footer>
+<footer>© 2026 Noverasite. Business Administration System.</footer>
 </main>
 </div>
+
 <script>
+let clients = [];
+let editingId = null;
+
+try {
+ clients = JSON.parse(localStorage.getItem('noverasite_clients')) || [];
+ if (!Array.isArray(clients)) clients = [];
+} catch(e) {
+ clients = [];
+}
+
+function saveData(){
+ localStorage.setItem('noverasite_clients',JSON.stringify(clients));
+}
+
 function showPage(id,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
+ if(button) button.classList.add('active');
  const titles={dashboard:'Dashboard',klien:'Data Klien',katalog:'Katalog Produk',transaksi:'Transaksi',stok:'Stok Barang',laporan:'Laporan Bisnis',pengaturan:'Pengaturan'};
  document.getElementById('pageTitle').textContent=titles[id];
+ if(id==='klien') renderClients();
 }
+
 function quickPage(id){
  const buttons=document.querySelectorAll('.nav button');
  const index={klien:0,katalog:1,transaksi:2}[id];
  showPage(id,buttons[index]);
 }
+
+function escapeHTML(value){
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function updateDashboard(){
+ document.getElementById('totalKlien').textContent=clients.length;
+}
+
+function renderClients(){
+ const query=document.getElementById('searchClient').value.toLowerCase();
+ const filtered=clients.filter(c=>
+  [c.nama,c.usaha,c.wa,c.layanan,c.status].join(' ').toLowerCase().includes(query)
+ );
+ const tbody=document.getElementById('clientTable');
+ const empty=document.getElementById('emptyMessage');
+
+ tbody.innerHTML=filtered.map((c,i)=>{
+  const statusClass=c.status==='Aktif'?'':c.status==='Proses'?'proses':'nonaktif';
+  return `<tr>
+   <td>${i+1}</td>
+   <td>${escapeHTML(c.nama)}</td>
+   <td>${escapeHTML(c.usaha)}</td>
+   <td>${escapeHTML(c.wa || '-')}</td>
+   <td>${escapeHTML(c.layanan)}</td>
+   <td><span class="status ${statusClass}">${escapeHTML(c.status)}</span></td>
+   <td><div class="row-actions">
+    <button class="secondary" onclick="editClient('${c.id}')">Edit</button>
+    <button class="danger" onclick="deleteClient('${c.id}')">Hapus</button>
+   </div></td>
+  </tr>`;
+ }).join('');
+
+ empty.style.display=filtered.length?'none':'block';
+ if(clients.length && !filtered.length) empty.textContent='Data klien tidak ditemukan.';
+ else empty.textContent='Belum ada data klien. Silakan tambahkan klien baru.';
+ updateDashboard();
+}
+
+document.getElementById('clientForm').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const data={
+  nama:document.getElementById('nama').value.trim(),
+  usaha:document.getElementById('usaha').value.trim(),
+  wa:document.getElementById('wa').value.trim(),
+  layanan:document.getElementById('layanan').value,
+  status:document.getElementById('status').value
+ };
+
+ if(!data.nama || !data.usaha){
+  alert('Nama klien dan nama usaha wajib diisi.');
+  return;
+ }
+
+ if(editingId){
+  const index=clients.findIndex(c=>c.id===editingId);
+  if(index!==-1) clients[index]={...clients[index],...data};
+  alert('Data klien berhasil diperbarui.');
+ }else{
+  clients.push({...data,id:String(Date.now())});
+  alert('Klien berhasil ditambahkan.');
+ }
+
+ saveData();
+ resetForm();
+ renderClients();
+});
+
+function editClient(id){
+ const c=clients.find(item=>item.id===id);
+ if(!c)return;
+
+ editingId=id;
+ document.getElementById('nama').value=c.nama;
+ document.getElementById('usaha').value=c.usaha;
+ document.getElementById('wa').value=c.wa;
+ document.getElementById('layanan').value=c.layanan;
+ document.getElementById('status').value=c.status;
+ document.getElementById('formTitle').textContent='Edit Data Klien';
+ document.getElementById('saveButton').textContent='Simpan Perubahan';
+ document.getElementById('cancelButton').hidden=false;
+ document.getElementById('nama').focus();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function deleteClient(id){
+ const c=clients.find(item=>item.id===id);
+ if(!c)return;
+ if(!confirm('Yakin ingin menghapus data '+c.nama+'?'))return;
+
+ clients=clients.filter(item=>item.id!==id);
+ saveData();
+ renderClients();
+ if(editingId===id)resetForm();
+}
+
+function resetForm(){
+ document.getElementById('clientForm').reset();
+ editingId=null;
+ document.getElementById('formTitle').textContent='Tambah Klien Baru';
+ document.getElementById('saveButton').textContent='+ Simpan Klien';
+ document.getElementById('cancelButton').hidden=true;
+}
+
+document.getElementById('searchClient').addEventListener('input',renderClients);
+updateDashboard();
 </script>
 </body>
-  </html>
+</html>
