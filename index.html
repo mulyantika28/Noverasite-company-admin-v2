@@ -2,305 +2,92 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Noverasite Admin</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#20283a}
-button,input,select,textarea{font:inherit}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:230px;background:#17243b;color:white;padding:22px 15px;flex-shrink:0}
-.brand{font-size:23px;font-weight:bold;margin:4px 10px 5px}
-.subbrand{font-size:12px;color:#aebbd0;margin:0 10px 28px}
-.nav{width:100%;border:0;background:transparent;color:#d8e0ed;text-align:left;padding:13px 12px;border-radius:8px;margin:3px 0;cursor:pointer}
-.nav.active,.nav:hover{background:#304461;color:white}
-.main{flex:1;min-width:0;padding:25px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
-h1{font-size:25px;margin:0 0 6px}
-.muted{color:#788398;font-size:13px}
-.panel{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 2px 12px #17243b0a}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
-.stat{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 12px #17243b0a}
-.stat small{color:#788398}
-.stat strong{display:block;font-size:23px;margin-top:10px;overflow-wrap:anywhere}
-h2{font-size:18px;margin:0 0 17px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
-button.primary{background:#315caa;color:white;border:0;border-radius:7px;padding:10px 15px;cursor:pointer}
-button.secondary{background:#eaf0fa;color:#294c82;border:0;border-radius:7px;padding:9px 12px;cursor:pointer}
-button.danger{background:#fff0f0;color:#b52e39;border:0;border-radius:7px;padding:8px 10px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{width:100%;padding:11px;border:1px solid #dce2ec;border-radius:7px;background:white;color:#20283a}
-textarea{resize:vertical;min-height:75px}
-label{display:block;font-size:13px;font-weight:bold;margin:0 0 7px}
-.field{margin-bottom:14px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f5;font-size:13px;vertical-align:middle}
-th{color:#68758b;background:#f8f9fc}
-.empty{text-align:center;color:#8993a5;padding:25px}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:#edf3ff;color:#315caa}
-.tag.paid{background:#e6f7ed;color:#19834b}
-.tag.unpaid{background:#fff2df;color:#a96710}
-.hidden{display:none!important}
-.summary{background:#f5f7fb;padding:13px;border-radius:8px;margin:10px 0 16px}
-.summary strong{font-size:20px}
-.mobilebar{display:none}
-@media(max-width:800px){
- .layout{display:block}
- .sidebar{width:100%;padding:13px;display:flex;align-items:center;gap:7px;overflow-x:auto}
- .brand{font-size:18px;margin:0 8px}
- .subbrand{display:none}
- .nav{white-space:nowrap;width:auto;margin:0;padding:10px}
- .main{padding:17px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:480px){.formgrid{grid-template-columns:1fr}.main{padding:13px}.stat{padding:13px}.stat strong{font-size:19px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#20283a;font-family:Arial,sans-serif}button,input,select,textarea{font:inherit}.layout{display:flex;min-height:100vh}.sidebar{width:225px;flex-shrink:0;background:#17243b;color:white;padding:20px 13px}.brand{font-size:23px;font-weight:bold;margin:5px 10px}.subbrand{font-size:12px;color:#aebbd0;margin:5px 10px 25px}.nav{display:block;width:100%;padding:12px;margin:3px 0;border:0;border-radius:8px;background:none;color:#d8e0ed;text-align:left;cursor:pointer}.nav.active,.nav:hover{background:#304461;color:white}.main{padding:25px;flex:1;min-width:0}.top{margin-bottom:23px}h1{font-size:25px;margin:0 0 5px}h2{font-size:18px;margin:0 0 16px}.muted{color:#788398;font-size:13px}.panel,.stat{background:white;border-radius:12px;padding:19px;margin-bottom:17px;box-shadow:0 2px 12px #17243b0a}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat small{color:#788398}.stat strong{display:block;font-size:21px;margin-top:10px;overflow-wrap:anywhere}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{margin-bottom:13px}label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}input,select,textarea{width:100%;padding:11px;border:1px solid #dce2ec;border-radius:7px;background:white;color:#20283a}textarea{min-height:70px}.primary,.secondary,.danger{border:0;border-radius:7px;padding:10px 13px;cursor:pointer;margin:2px}.primary{background:#315caa;color:white}.secondary{background:#eaf0fa;color:#294c82}.danger{background:#fff0f0;color:#b52e39}.tablewrap{overflow-x:auto}table{width:100%;min-width:600px;border-collapse:collapse}th,td{padding:11px 9px;border-bottom:1px solid #edf0f5;text-align:left;font-size:13px}th{background:#f8f9fc;color:#68758b}.empty{text-align:center;color:#8993a5;padding:25px}.tag{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;background:#edf3ff;color:#315caa}.paid{background:#e6f7ed;color:#19834b}.unpaid{background:#fff2df;color:#a96710}.summary{background:#f5f7fb;border-radius:8px;padding:13px;margin:12px 0}.hidden{display:none!important}
+@media(max-width:800px){.layout{display:block}.sidebar{width:100%;display:flex;overflow-x:auto;align-items:center;padding:12px;gap:5px}.brand{font-size:18px;margin:0 7px}.subbrand{display:none}.nav{width:auto;white-space:nowrap;margin:0;padding:10px}.main{padding:15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.main{padding:12px}.stat{padding:13px}.stat strong{font-size:18px}}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
- <div>
-  <div class="brand">Noverasite</div>
-  <div class="subbrand">Company Admin</div>
- </div>
- <button class="nav active" data-page="dashboard">Dashboard</button>
- <button class="nav" data-page="clients">Data Klien</button>
- <button class="nav" data-page="products">Katalog Produk</button>
- <button class="nav" data-page="transactions">Transaksi</button>
- <button class="nav" data-page="stock">Stok Barang</button>
- <button class="nav" data-page="reports">Laporan</button>
- <button class="nav" data-page="settings">Pengaturan</button>
+<div><div class="brand">Noverasite</div><div class="subbrand">Company Admin</div></div>
+<button class="nav active" data-page="dashboard">Dashboard</button>
+<button class="nav" data-page="clients">Data Klien</button>
+<button class="nav" data-page="products">Katalog Produk</button>
+<button class="nav" data-page="transactions">Transaksi</button>
+<button class="nav" data-page="stock">Stok Barang</button>
+<button class="nav" data-page="reports">Laporan</button>
+<button class="nav" data-page="settings">Pengaturan</button>
 </aside>
-
 <main class="main">
- <div class="top">
-  <div>
-   <h1 id="pageTitle">Dashboard</h1>
-   <div class="muted">Sistem Administrasi Noverasite</div>
-  </div>
- </div>
- <section id="content"></section>
+<div class="top"><h1 id="pageTitle">Dashboard</h1><div class="muted">Sistem Administrasi Noverasite</div></div>
+<section id="content"></section>
 </main>
 </div>
-
 <script>
-const $ = id => document.getElementById(id);
-const read = (key) => {
- try { return JSON.parse(localStorage.getItem(key)) || []; }
- catch(e) { return []; }
-};
-let clients = read("noverasite_clients");
-let products = read("noverasite_products");
-let transactions = read("noverasite_transactions");
-let page = "dashboard";
-let editClient = null, editProduct = null, editTransaction = null;
-
-function save(){
- localStorage.setItem("noverasite_clients",JSON.stringify(clients));
- localStorage.setItem("noverasite_products",JSON.stringify(products));
- localStorage.setItem("noverasite_transactions",JSON.stringify(transactions));
-}
-function rupiah(n){
- return "Rp"+Number(n||0).toLocaleString("id-ID");
-}
-function safe(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function showPage(p){
- page=p;
- document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
- const titles={dashboard:"Dashboard",clients:"Data Klien",products:"Katalog Produk",transactions:"Transaksi",stock:"Stok Barang",reports:"Laporan",settings:"Pengaturan"};
- $("pageTitle").textContent=titles[p]||"Dashboard";
- render();
-}
-document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-function render(){
- save();
- if(page==="dashboard") dashboard();
- if(page==="clients") clientPage();
- if(page==="products") productPage();
- if(page==="transactions") transactionPage();
- if(page==="stock") stockPage();
- if(page==="reports") reportPage();
- if(page==="settings") settingsPage();
-}
+const $=id=>document.getElementById(id);
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}};
+let clients=read("noverasite_clients"),products=read("noverasite_products"),transactions=read("noverasite_transactions"),movements=read("noverasite_stock_movements");
+let page="dashboard",editClient=null,editProduct=null,editTransaction=null;
+function save(){localStorage.setItem("noverasite_clients",JSON.stringify(clients));localStorage.setItem("noverasite_products",JSON.stringify(products));localStorage.setItem("noverasite_transactions",JSON.stringify(transactions));localStorage.setItem("noverasite_stock_movements",JSON.stringify(movements))}
+function rupiah(n){return "Rp"+Number(n||0).toLocaleString("id-ID")}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(p){page=p;document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));let names={dashboard:"Dashboard",clients:"Data Klien",products:"Katalog Produk",transactions:"Transaksi",stock:"Stok Barang",reports:"Laporan",settings:"Pengaturan"};$("pageTitle").textContent=names[p];render()}
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function render(){save();({dashboard,clients:clientPage,products:productPage,transactions:transactionPage,stock:stockPage,reports:reportPage,settings:settingsPage}[page])()}
 function dashboard(){
- const received=transactions.reduce((s,t)=>s+(t.status==="Lunas"?Number(t.total):0),0);
- const receivable=transactions.reduce((s,t)=>s+(t.status==="Belum Lunas"?Number(t.total):0),0);
- $("content").innerHTML=`
- <div class="stats">
-  <div class="stat"><small>Total Klien</small><strong>${clients.length}</strong></div>
-  <div class="stat"><small>Produk / Jasa</small><strong>${products.length}</strong></div>
-  <div class="stat"><small>Uang Diterima</small><strong>${rupiah(received)}</strong></div>
-  <div class="stat"><small>Belum Dibayar</small><strong>${rupiah(receivable)}</strong></div>
- </div>
- <div class="panel"><h2>Ringkasan Aktivitas</h2>
- <p class="muted">Jumlah transaksi: <b>${transactions.length}</b></p>
- <p class="muted">Data klien dan katalog produk tersimpan di browser ini.</p>
- <button class="primary" onclick="showPage('transactions')">Buka Transaksi</button>
- </div>
- <div class="panel"><h2>Transaksi Terbaru</h2>${transactionTable(transactions.slice().reverse().slice(0,5),false)}</div>`;
+let received=transactions.filter(t=>t.status==="Lunas").reduce((s,t)=>s+t.total,0),due=transactions.filter(t=>t.status==="Belum Lunas").reduce((s,t)=>s+t.total,0);
+let low=products.filter(p=>p.stock!==null&&p.stock!==undefined&&p.stock<=5).length;
+$("content").innerHTML=`<div class="stats"><div class="stat"><small>Total Klien</small><strong>${clients.length}</strong></div><div class="stat"><small>Produk / Jasa</small><strong>${products.length}</strong></div><div class="stat"><small>Uang Diterima</small><strong>${rupiah(received)}</strong></div><div class="stat"><small>Piutang</small><strong>${rupiah(due)}</strong></div></div><div class="stats"><div class="stat"><small>Produk Stok Menipis</small><strong>${low}</strong></div><div class="stat"><small>Total Transaksi</small><strong>${transactions.length}</strong></div></div><div class="panel"><h2>Ringkasan Stok</h2>${stockSummary()}</div><div class="panel"><h2>Transaksi Terbaru</h2>${transactionTable(transactions.slice().reverse().slice(0,5),false)}</div>`;
 }
 function clientPage(){
- $("content").innerHTML=`
- <div class="panel">
- <h2>${editClient===null?"Tambah Klien":"Edit Klien"}</h2>
- <form id="clientForm">
- <div class="formgrid">
-  <div class="field"><label>Nama Klien</label><input id="cName" required placeholder="Nama klien"></div>
-  <div class="field"><label>Nomor HP</label><input id="cPhone" placeholder="Nomor telepon"></div>
-  <div class="field"><label>Nama Usaha</label><input id="cBusiness" placeholder="Nama usaha"></div>
-  <div class="field"><label>Status</label><select id="cStatus"><option>Aktif</option><option>Nonaktif</option></select></div>
- </div>
- <div class="field"><label>Alamat / Catatan</label><textarea id="cNote" placeholder="Alamat atau catatan"></textarea></div>
- <button class="primary">Simpan Klien</button>
- <button type="button" class="secondary" onclick="cancelEdit('client')">Batal</button>
- </form></div>
- <div class="panel"><h2>Daftar Klien</h2><div class="field"><input id="clientSearch" placeholder="Cari nama klien..." oninput="filterClients()"></div><div id="clientTable">${clientTable(clients)}</div></div>`;
- if(editClient!==null){
-  const c=clients[editClient];
-  $("cName").value=c.name;$("cPhone").value=c.phone||"";
-  $("cBusiness").value=c.business||"";$("cStatus").value=c.status||"Aktif";$("cNote").value=c.note||"";
- }
- $("clientForm").onsubmit=e=>{
-  e.preventDefault();
-  const obj={name:$("cName").value.trim(),phone:$("cPhone").value.trim(),business:$("cBusiness").value.trim(),status:$("cStatus").value,note:$("cNote").value.trim()};
-  if(!obj.name)return;
-  if(editClient===null)clients.push(obj);else clients[editClient]=obj;
-  editClient=null;render();
- };
+$("content").innerHTML=`<div class="panel"><h2>${editClient===null?"Tambah Klien":"Edit Klien"}</h2><form id="clientForm"><div class="formgrid"><div class="field"><label>Nama Klien</label><input id="cName" required></div><div class="field"><label>Nomor HP</label><input id="cPhone"></div><div class="field"><label>Nama Usaha</label><input id="cBusiness"></div><div class="field"><label>Status</label><select id="cStatus"><option>Aktif</option><option>Nonaktif</option></select></div></div><div class="field"><label>Alamat / Catatan</label><textarea id="cNote"></textarea></div><button class="primary">Simpan Klien</button><button type="button" class="secondary" onclick="cancelEdit('client')">Batal</button></form></div><div class="panel"><h2>Daftar Klien</h2><div class="field"><input id="clientSearch" placeholder="Cari klien..." oninput="filterClients()"></div><div id="clientTable">${clientTable(clients)}</div></div>`;
+if(editClient!==null){let c=clients[editClient];$("cName").value=c.name;$("cPhone").value=c.phone||"";$("cBusiness").value=c.business||"";$("cStatus").value=c.status||"Aktif";$("cNote").value=c.note||""}
+$("clientForm").onsubmit=e=>{e.preventDefault();let o={name:$("cName").value.trim(),phone:$("cPhone").value,business:$("cBusiness").value,status:$("cStatus").value,note:$("cNote").value};if(editClient===null)clients.push(o);else clients[editClient]=o;editClient=null;render()};
 }
-function clientTable(data){
- if(!data.length)return '<div class="empty">Belum ada data klien.</div>';
- return `<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Usaha</th><th>Telepon</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${data.map(c=>{let i=clients.indexOf(c);return `<tr><td>${safe(c.name)}</td><td>${safe(c.business||"-")}</td><td>${safe(c.phone||"-")}</td><td>${safe(c.status||"Aktif")}</td><td><button class="secondary" onclick="editClientAt(${i})">Edit</button> <button class="danger" onclick="deleteClient(${i})">Hapus</button></td></tr>`}).join("")}</tbody></table></div>`;
-}
-function filterClients(){let q=$("clientSearch").value.toLowerCase();$("clientTable").innerHTML=clientTable(clients.filter(c=>(c.name+" "+(c.business||"")).toLowerCase().includes(q)));}
-function editClientAt(i){editClient=i;render();}
-function deleteClient(i){if(confirm("Hapus klien ini?")){clients.splice(i,1);editClient=null;render();}}
+function clientTable(data){if(!data.length)return '<div class="empty">Belum ada klien.</div>';return `<div class="tablewrap"><table><tr><th>Nama</th><th>Usaha</th><th>Telepon</th><th>Status</th><th>Aksi</th></tr>${data.map(c=>{let i=clients.indexOf(c);return `<tr><td>${safe(c.name)}</td><td>${safe(c.business||"-")}</td><td>${safe(c.phone||"-")}</td><td>${safe(c.status||"Aktif")}</td><td><button class="secondary" onclick="editClientAt(${i})">Edit</button><button class="danger" onclick="deleteClient(${i})">Hapus</button></td></tr>`}).join("")}</table></div>`}
+function filterClients(){$("clientTable").innerHTML=clientTable(clients.filter(c=>(c.name+" "+(c.business||"")).toLowerCase().includes($("clientSearch").value.toLowerCase())))}
+function editClientAt(i){editClient=i;render()}
+function deleteClient(i){if(confirm("Hapus klien?")){clients.splice(i,1);render()}}
 function productPage(){
- $("content").innerHTML=`
- <div class="panel"><h2>${editProduct===null?"Tambah Produk / Jasa":"Edit Produk / Jasa"}</h2>
- <form id="productForm">
- <div class="formgrid">
-  <div class="field"><label>Nama Produk / Jasa</label><input id="pName" required placeholder="Nama produk atau jasa"></div>
-  <div class="field"><label>Kategori</label><input id="pCategory" placeholder="Contoh: ATK, Jasa Desain"></div>
-  <div class="field"><label>Harga Jual (Rp)</label><input id="pPrice" type="number" min="0" required placeholder="Harga"></div>
-  <div class="field"><label>Stok (opsional)</label><input id="pStock" type="number" min="0" placeholder="Jumlah stok"></div>
- </div>
- <div class="field"><label>Deskripsi</label><textarea id="pDescription" placeholder="Deskripsi produk"></textarea></div>
- <button class="primary">Simpan Produk</button> <button type="button" class="secondary" onclick="cancelEdit('product')">Batal</button>
- </form></div>
- <div class="panel"><h2>Katalog Produk</h2><div class="field"><input id="productSearch" placeholder="Cari produk..." oninput="filterProducts()"></div><div id="productTable">${productTable(products)}</div></div>`;
- if(editProduct!==null){
-  let p=products[editProduct];
-  $("pName").value=p.name;$("pCategory").value=p.category||"";$("pPrice").value=p.price;
-  $("pStock").value=p.stock??"";$("pDescription").value=p.description||"";
- }
- $("productForm").onsubmit=e=>{
-  e.preventDefault();
-  let obj={name:$("pName").value.trim(),category:$("pCategory").value.trim(),price:Number($("pPrice").value),stock:$("pStock").value===""?null:Number($("pStock").value),description:$("pDescription").value.trim()};
-  if(!obj.name)return;
-  if(editProduct===null)products.push(obj);else products[editProduct]=obj;
-  editProduct=null;render();
- };
+$("content").innerHTML=`<div class="panel"><h2>${editProduct===null?"Tambah Produk / Jasa":"Edit Produk / Jasa"}</h2><form id="productForm"><div class="formgrid"><div class="field"><label>Nama Produk / Jasa</label><input id="pName" required></div><div class="field"><label>Kategori</label><input id="pCategory"></div><div class="field"><label>Harga Jual (Rp)</label><input id="pPrice" type="number" min="0" required></div><div class="field"><label>Stok Awal</label><input id="pStock" type="number" min="0" placeholder="Kosongkan untuk jasa"></div></div><div class="field"><label>Deskripsi</label><textarea id="pDescription"></textarea></div><button class="primary">Simpan Produk</button><button type="button" class="secondary" onclick="cancelEdit('product')">Batal</button></form></div><div class="panel"><h2>Katalog Produk</h2><div class="field"><input id="productSearch" placeholder="Cari produk..." oninput="filterProducts()"></div><div id="productTable">${productTable(products)}</div></div>`;
+if(editProduct!==null){let p=products[editProduct];$("pName").value=p.name;$("pCategory").value=p.category||"";$("pPrice").value=p.price;$("pStock").value=p.stock??"";$("pDescription").value=p.description||""}
+$("productForm").onsubmit=e=>{e.preventDefault();let old=editProduct===null?null:products[editProduct];let stock=$("pStock").value===""?null:Number($("pStock").value);let o={name:$("pName").value.trim(),category:$("pCategory").value,price:Number($("pPrice").value),stock,description:$("pDescription").value};if(old&&old.stock!==null&&old.stock!==undefined&&stock!==null&&stock!==old.stock){let delta=stock-old.stock;movements.push({date:new Date().toISOString().slice(0,10),productName:o.name,type:delta>0?"Stok masuk":"Penyesuaian stok",qty:Math.abs(delta),note:"Penyesuaian melalui katalog"})}if(editProduct===null)products.push(o);else products[editProduct]=o;editProduct=null;render()};
 }
-function productTable(data){
- if(!data.length)return '<div class="empty">Belum ada produk atau jasa.</div>';
- return `<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead><tbody>${data.map(p=>{let i=products.indexOf(p);return `<tr><td>${safe(p.name)}</td><td>${safe(p.category||"-")}</td><td>${rupiah(p.price)}</td><td>${p.stock===null||p.stock===undefined?"-":p.stock}</td><td><button class="secondary" onclick="editProductAt(${i})">Edit</button> <button class="danger" onclick="deleteProduct(${i})">Hapus</button></td></tr>`}).join("")}</tbody></table></div>`;
-}
-function filterProducts(){let q=$("productSearch").value.toLowerCase();$("productTable").innerHTML=productTable(products.filter(p=>(p.name+" "+(p.category||"")).toLowerCase().includes(q)));}
-function editProductAt(i){editProduct=i;render();}
-function deleteProduct(i){if(confirm("Hapus produk ini dari katalog?")){products.splice(i,1);editProduct=null;render();}}
-
+function productTable(data){if(!data.length)return '<div class="empty">Belum ada produk.</div>';return `<div class="tablewrap"><table><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr>${data.map(p=>{let i=products.indexOf(p);return `<tr><td>${safe(p.name)}</td><td>${safe(p.category||"-")}</td><td>${rupiah(p.price)}</td><td>${p.stock===null||p.stock===undefined?"Jasa / tidak dilacak":p.stock}</td><td><button class="secondary" onclick="editProductAt(${i})">Edit</button><button class="danger" onclick="deleteProduct(${i})">Hapus</button></td></tr>`}).join("")}</table></div>`}
+function filterProducts(){$("productTable").innerHTML=productTable(products.filter(p=>(p.name+" "+(p.category||"")).toLowerCase().includes($("productSearch").value.toLowerCase())))}
+function editProductAt(i){editProduct=i;render()}
+function deleteProduct(i){if(confirm("Hapus produk dari katalog?")){products.splice(i,1);render()}}
 function transactionPage(){
- $("content").innerHTML=`
- <div class="panel"><h2>${editTransaction===null?"Buat Transaksi Baru":"Edit Transaksi"}</h2>
- ${clients.length===0||products.length===0?'<p class="muted">Untuk membuat transaksi, tambahkan minimal satu klien dan satu produk di menu Data Klien dan Katalog Produk.</p>':""}
- <form id="transactionForm">
- <div class="formgrid">
-  <div class="field"><label>Tanggal Transaksi</label><input id="tDate" type="date" required></div>
-  <div class="field"><label>Klien</label><select id="tClient" required><option value="">Pilih klien</option>${clients.map((c,i)=>`<option value="${i}">${safe(c.name)}</option>`).join("")}</select></div>
-  <div class="field"><label>Produk / Jasa</label><select id="tProduct" required><option value="">Pilih produk</option>${products.map((p,i)=>`<option value="${i}">${safe(p.name)}</option>`).join("")}</select></div>
-  <div class="field"><label>Jumlah</label><input id="tQty" type="number" min="1" value="1" required></div>
-  <div class="field"><label>Harga Satuan (Rp)</label><input id="tPrice" type="number" min="0" required></div>
-  <div class="field"><label>Metode Pembayaran</label><select id="tMethod"><option>Tunai</option><option>Transfer Bank</option><option>QRIS</option><option>Lainnya</option></select></div>
-  <div class="field"><label>Status Pembayaran</label><select id="tStatus"><option>Lunas</option><option>Belum Lunas</option></select></div>
- </div>
- <div class="summary">Total transaksi<br><strong id="tTotal">Rp0</strong></div>
- <div class="field"><label>Catatan</label><textarea id="tNote" placeholder="Catatan transaksi (opsional)"></textarea></div>
- <button class="primary" ${clients.length===0||products.length===0?"disabled":""}>Simpan Transaksi</button>
- <button type="button" class="secondary" onclick="cancelEdit('transaction')">Batal</button>
- </form></div>
- <div class="panel"><h2>Riwayat Transaksi</h2><div class="field"><input id="transactionSearch" placeholder="Cari nomor transaksi atau klien..." oninput="filterTransactions()"></div><div id="transactionTable">${transactionTable(transactions,true)}</div></div>`;
- $("tDate").value=new Date().toISOString().slice(0,10);
- $("tProduct").onchange=()=>{let p=products[Number($("tProduct").value)];if(p)$("tPrice").value=p.price;calcTotal();};
- $("tQty").oninput=calcTotal;$("tPrice").oninput=calcTotal;
- if(editTransaction!==null){
-  const t=transactions[editTransaction];
-  $("tDate").value=t.date;$("tClient").value=String(t.clientIndex);
-  $("tProduct").value=String(t.productIndex);$("tQty").value=t.qty;
-  $("tPrice").value=t.price;$("tMethod").value=t.method;
-  $("tStatus").value=t.status;$("tNote").value=t.note||"";
-  calcTotal();
- }
- $("transactionForm").onsubmit=e=>{
-  e.preventDefault();
-  let ci=Number($("tClient").value),pi=Number($("tProduct").value);
-  if(!clients[ci]||!products[pi]){alert("Pilih klien dan produk yang tersedia.");return;}
-  let qty=Number($("tQty").value),price=Number($("tPrice").value);
-  if(qty<1||price<0){alert("Periksa jumlah dan harga.");return;}
-  let old=editTransaction===null?null:transactions[editTransaction];
-  let obj={
-   id:old?old.id:"TRX-"+Date.now(),
-   date:$("tDate").value,
-   clientIndex:ci,clientName:clients[ci].name,
-   productIndex:pi,productName:products[pi].name,
-   qty,price,total:qty*price,
-   method:$("tMethod").value,status:$("tStatus").value,
-   note:$("tNote").value.trim()
-  };
-  if(editTransaction===null)transactions.push(obj);else transactions[editTransaction]=obj;
-  editTransaction=null;render();
- };
+$("content").innerHTML=`<div class="panel"><h2>${editTransaction===null?"Buat Transaksi":"Edit Transaksi"}</h2>${!clients.length||!products.length?'<p class="muted">Tambahkan klien dan produk terlebih dahulu.</p>':""}<form id="transactionForm"><div class="formgrid"><div class="field"><label>Tanggal</label><input id="tDate" type="date" required></div><div class="field"><label>Klien</label><select id="tClient" required><option value="">Pilih klien</option>${clients.map((c,i)=>`<option value="${i}">${safe(c.name)}</option>`).join("")}</select></div><div class="field"><label>Produk</label><select id="tProduct" required><option value="">Pilih produk</option>${products.map((p,i)=>`<option value="${i}">${safe(p.name)}</option>`).join("")}</select></div><div class="field"><label>Jumlah</label><input id="tQty" type="number" min="1" value="1" required></div><div class="field"><label>Harga satuan</label><input id="tPrice" type="number" min="0" required></div><div class="field"><label>Metode pembayaran</label><select id="tMethod"><option>Tunai</option><option>Transfer Bank</option><option>QRIS</option><option>Lainnya</option></select></div><div class="field"><label>Status</label><select id="tStatus"><option>Lunas</option><option>Belum Lunas</option></select></div></div><div class="summary">Total: <strong id="tTotal">Rp0</strong></div><div class="field"><label>Catatan</label><textarea id="tNote"></textarea></div><button class="primary" ${!clients.length||!products.length?"disabled":""}>Simpan Transaksi</button><button type="button" class="secondary" onclick="cancelEdit('transaction')">Batal</button></form></div><div class="panel"><h2>Riwayat Transaksi</h2><div class="field"><input id="transactionSearch" placeholder="Cari transaksi..." oninput="filterTransactions()"></div><div id="transactionTable">${transactionTable(transactions,true)}</div></div>`;
+$("tDate").value=new Date().toISOString().slice(0,10);
+$("tProduct").onchange=()=>{let p=products[Number($("tProduct").value)];if(p)$("tPrice").value=p.price;calcTotal()};$("tQty").oninput=calcTotal;$("tPrice").oninput=calcTotal;
+if(editTransaction!==null){let t=transactions[editTransaction];$("tDate").value=t.date;$("tClient").value=t.clientIndex;$("tProduct").value=t.productIndex;$("tQty").value=t.qty;$("tPrice").value=t.price;$("tMethod").value=t.method;$("tStatus").value=t.status;$("tNote").value=t.note||"";calcTotal()}
+$("transactionForm").onsubmit=e=>{e.preventDefault();let ci=Number($("tClient").value),pi=Number($("tProduct").value),qty=Number($("tQty").value),price=Number($("tPrice").value);if(!clients[ci]||!products[pi]||qty<1)return alert("Periksa pilihan klien, produk, dan jumlah.");let old=editTransaction===null?null:transactions[editTransaction];let oldQty=old&&old.status==="Lunas"?Number(old.qty):0;let newQty=$("tStatus").value==="Lunas"?qty:0;let stock=products[pi].stock;
+if(stock!==null&&stock!==undefined){let available=Number(stock)+oldQty;if(newQty>available)return alert("Stok tidak mencukupi. Stok tersedia: "+available)}
+if(old&&old.status==="Lunas"&&products[old.productIndex]&&products[old.productIndex].stock!==null&&products[old.productIndex].stock!==undefined){products[old.productIndex].stock+=Number(old.qty);movements.push({date:$("tDate").value,productName:old.productName,type:"Pembatalan / koreksi penjualan",qty:Number(old.qty),note:"Pengembalian stok saat transaksi diedit"})}
+let o={id:old?old.id:"TRX-"+Date.now(),date:$("tDate").value,clientIndex:ci,clientName:clients[ci].name,productIndex:pi,productName:products[pi].name,qty,price,total:qty*price,method:$("tMethod").value,status:$("tStatus").value,note:$("tNote").value};
+if(o.status==="Lunas"&&products[pi].stock!==null&&products[pi].stock!==undefined){products[pi].stock-=qty;movements.push({date:o.date,productName:o.productName,type:"Penjualan",qty,note:"Transaksi "+o.id})}
+if(editTransaction===null)transactions.push(o);else transactions[editTransaction]=o;editTransaction=null;render()};
 }
-function calcTotal(){
- let total=Number($("tQty").value||0)*Number($("tPrice").value||0);
- $("tTotal").textContent=rupiah(total);
-}
-function transactionTable(data,actions){
- if(!data.length)return '<div class="empty">Belum ada transaksi.</div>';
- return `<div class="tablewrap"><table><thead><tr><th>No. Transaksi</th><th>Tanggal</th><th>Klien</th><th>Produk</th><th>Total</th><th>Pembayaran</th>${actions?"<th>Aksi</th>":""}</tr></thead><tbody>${data.map(t=>{let i=transactions.indexOf(t);return `<tr><td>${safe(t.id)}</td><td>${safe(t.date)}</td><td>${safe(t.clientName)}</td><td>${safe(t.productName)} × ${t.qty}</td><td>${rupiah(t.total)}</td><td><span class="tag ${t.status==="Lunas"?"paid":"unpaid"}">${safe(t.status)}</span></td>${actions?`<td><button class="secondary" onclick="editTransactionAt(${i})">Edit</button> <button class="danger" onclick="deleteTransaction(${i})">Hapus</button></td>`:""}</tr>`}).join("")}</tbody></table></div>`;
-}
-function filterTransactions(){let q=$("transactionSearch").value.toLowerCase();$("transactionTable").innerHTML=transactionTable(transactions.filter(t=>(t.id+" "+t.clientName+" "+t.productName).toLowerCase().includes(q)),true);}
-function editTransactionAt(i){editTransaction=i;render();}
-function deleteTransaction(i){if(confirm("Hapus transaksi ini?")){transactions.splice(i,1);editTransaction=null;render();}}
-
+function calcTotal(){$("tTotal").textContent=rupiah(Number($("tQty").value||0)*Number($("tPrice").value||0))}
+function transactionTable(data,actions){if(!data.length)return '<div class="empty">Belum ada transaksi.</div>';return `<div class="tablewrap"><table><tr><th>Nomor</th><th>Tanggal</th><th>Klien</th><th>Produk</th><th>Total</th><th>Status</th>${actions?"<th>Aksi</th>":""}</tr>${data.map(t=>{let i=transactions.indexOf(t);return `<tr><td>${safe(t.id)}</td><td>${safe(t.date)}</td><td>${safe(t.clientName)}</td><td>${safe(t.productName)} × ${t.qty}</td><td>${rupiah(t.total)}</td><td><span class="tag ${t.status==="Lunas"?"paid":"unpaid"}">${safe(t.status)}</span></td>${actions?`<td><button class="secondary" onclick="editTransactionAt(${i})">Edit</button><button class="danger" onclick="deleteTransaction(${i})">Hapus</button></td>`:""}</tr>`}).join("")}</table></div>`}
+function filterTransactions(){$("transactionTable").innerHTML=transactionTable(transactions.filter(t=>(t.id+" "+t.clientName+" "+t.productName).toLowerCase().includes($("transactionSearch").value.toLowerCase())),true)}
+function editTransactionAt(i){editTransaction=i;render()}
+function deleteTransaction(i){if(!confirm("Hapus transaksi ini?"))return;let t=transactions[i];if(t.status==="Lunas"&&products[t.productIndex]&&products[t.productIndex].stock!==null&&products[t.productIndex].stock!==undefined){products[t.productIndex].stock+=Number(t.qty);movements.push({date:new Date().toISOString().slice(0,10),productName:t.productName,type:"Pembatalan penjualan",qty:Number(t.qty),note:"Stok dikembalikan saat transaksi dihapus"})}transactions.splice(i,1);render()}
+function stockSummary(){let list=products.filter(p=>p.stock!==null&&p.stock!==undefined);if(!list.length)return '<div class="empty">Belum ada produk dengan stok tercatat.</div>';return `<div class="tablewrap"><table><tr><th>Produk</th><th>Stok</th><th>Kondisi</th></tr>${list.map(p=>`<tr><td>${safe(p.name)}</td><td>${p.stock}</td><td>${p.stock<=5?'<span class="tag unpaid">Stok menipis</span>':'<span class="tag paid">Tersedia</span>'}</td></tr>`).join("")}</table></div>`}
 function stockPage(){
- const stocked=products.filter(p=>p.stock!==null&&p.stock!==undefined);
- $("content").innerHTML=`<div class="panel"><h2>Stok Barang</h2><p class="muted">Stok diambil dari data Katalog Produk. Untuk mengubah stok, buka Katalog Produk lalu edit produknya.</p>${stocked.length?`<div class="tablewrap"><table><thead><tr><th>Produk</th><th>Kategori</th><th>Jumlah Stok</th></tr></thead><tbody>${stocked.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.category||"-")}</td><td>${p.stock}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Belum ada produk yang memiliki data stok.</div>'}</div>`;
+$("content").innerHTML=`<div class="panel"><h2>Catat Pergerakan Stok</h2><form id="stockForm"><div class="formgrid"><div class="field"><label>Produk</label><select id="sProduct" required><option value="">Pilih produk</option>${products.map((p,i)=>`<option value="${i}" ${p.stock===null||p.stock===undefined?"disabled":""}>${safe(p.name)}${p.stock===null||p.stock===undefined?" (tanpa stok)":""}</option>`).join("")}</select></div><div class="field"><label>Jenis Pergerakan</label><select id="sType"><option>Stok masuk</option><option>Stok keluar</option></select></div><div class="field"><label>Jumlah</label><input id="sQty" type="number" min="1" required></div><div class="field"><label>Tanggal</label><input id="sDate" type="date" required></div></div><div class="field"><label>Catatan</label><textarea id="sNote" placeholder="Contoh: pembelian barang dari pemasok"></textarea></div><button class="primary">Simpan Pergerakan Stok</button></form></div><div class="panel"><h2>Ringkasan Persediaan</h2>${stockSummary()}</div><div class="panel"><h2>Riwayat Stok</h2>${movementTable()}</div>`;
+$("sDate").value=new Date().toISOString().slice(0,10);
+$("stockForm").onsubmit=e=>{e.preventDefault();let i=Number($("sProduct").value),p=products[i],qty=Number($("sQty").value),type=$("sType").value;if(!p||p.stock===null||p.stock===undefined)return alert("Pilih produk yang memiliki stok.");if(qty<1)return alert("Jumlah harus lebih dari nol.");if(type==="Stok keluar"&&qty>p.stock)return alert("Stok tidak mencukupi. Stok tersedia: "+p.stock);p.stock+=type==="Stok masuk"?qty:-qty;movements.push({date:$("sDate").value,productName:p.name,type,qty,note:$("sNote").value});render()};
 }
-function reportPage(){
- let received=transactions.filter(t=>t.status==="Lunas").reduce((s,t)=>s+t.total,0);
- let due=transactions.filter(t=>t.status==="Belum Lunas").reduce((s,t)=>s+t.total,0);
- $("content").innerHTML=`<div class="stats">
- <div class="stat"><small>Total Transaksi</small><strong>${transactions.length}</strong></div>
- <div class="stat"><small>Uang Diterima</small><strong>${rupiah(received)}</strong></div>
- <div class="stat"><small>Piutang</small><strong>${rupiah(due)}</strong></div>
- <div class="stat"><small>Jumlah Klien</small><strong>${clients.length}</strong></div>
- </div><div class="panel"><h2>Laporan Transaksi</h2>${transactionTable(transactions,true)}</div>`;
-}
-function settingsPage(){
- $("content").innerHTML=`<div class="panel"><h2>Pengaturan</h2><p class="muted">Noverasite Company Admin</p><p class="muted">Versi prototipe: 2.0</p><p class="muted">Data saat ini disimpan di penyimpanan browser pada perangkat ini. Data belum tersinkronisasi antarperangkat atau antaranggota tim.</p></div>`;
-}
-function cancelEdit(type){
- if(type==="client")editClient=null;
- if(type==="product")editProduct=null;
- if(type==="transaction")editTransaction=null;
- render();
-}
+function movementTable(){if(!movements.length)return '<div class="empty">Belum ada riwayat pergerakan stok.</div>';return `<div class="tablewrap"><table><tr><th>Tanggal</th><th>Produk</th><th>Jenis</th><th>Jumlah</th><th>Catatan</th></tr>${movements.slice().reverse().map(m=>`<tr><td>${safe(m.date)}</td><td>${safe(m.productName)}</td><td>${safe(m.type)}</td><td>${m.qty}</td><td>${safe(m.note||"-")}</td></tr>`).join("")}</table></div>`}
+function reportPage(){let paid=transactions.filter(t=>t.status==="Lunas").reduce((s,t)=>s+t.total,0),due=transactions.filter(t=>t.status==="Belum Lunas").reduce((s,t)=>s+t.total,0);$("content").innerHTML=`<div class="stats"><div class="stat"><small>Total Transaksi</small><strong>${transactions.length}</strong></div><div class="stat"><small>Uang Diterima</small><strong>${rupiah(paid)}</strong></div><div class="stat"><small>Piutang</small><strong>${rupiah(due)}</strong></div><div class="stat"><small>Riwayat Stok</small><strong>${movements.length}</strong></div></div><div class="panel"><h2>Laporan Transaksi</h2>${transactionTable(transactions,true)}</div><div class="panel"><h2>Laporan Stok</h2>${stockSummary()}</div>`}
+function settingsPage(){$("content").innerHTML=`<div class="panel"><h2>Pengaturan</h2><p class="muted">Noverasite Company Admin versi 3.0</p><p class="muted">Data tersimpan di browser pada perangkat ini dan belum tersinkronisasi antarperangkat. Simpan cadangan data secara berkala.</p></div>`}
+function cancelEdit(type){if(type==="client")editClient=null;if(type==="product")editProduct=null;if(type==="transaction")editTransaction=null;render()}
 render();
 </script>
 </body>
