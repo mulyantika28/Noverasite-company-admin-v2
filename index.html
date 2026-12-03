@@ -329,6 +329,52 @@ function backupNoverasite(){
   URL.revokeObjectURL(url);
   alert("Backup Noverasite berhasil diunduh!");
  }
+ function restoreNoverasite(event){
+  const file = event.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    try{
+      const backup = JSON.parse(e.target.result);
+
+      const keys = [
+        "noverasite_clients",
+        "noverasite_products",
+        "noverasite_transactions",
+        "noverasite_stock_movements"
+      ];
+
+      if(!backup || typeof backup !== "object" ||
+         !keys.every(key =>
+           Object.hasOwn(backup, key) &&
+           (backup[key] === null || typeof backup[key] === "string")
+         )){
+        alert("File backup tidak valid!");
+        return;
+      }
+
+      if(!confirm("Data saat ini akan diganti dengan data backup. Lanjutkan?")) return;
+
+      keys.forEach(key => {
+        if(backup[key] === null){
+          localStorage.removeItem(key);
+        }else{
+          localStorage.setItem(key, backup[key]);
+        }
+      });
+
+      alert("Data berhasil dipulihkan!");
+      location.reload();
+
+    }catch(error){
+      alert("File backup gagal dibaca!");
+    }
+  };
+
+  reader.readAsText(file);
+ }
 </script>
 </body>
 </html>
