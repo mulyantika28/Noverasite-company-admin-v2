@@ -38,7 +38,7 @@ let clients=read("noverasite_clients"),products=read("noverasite_products"),tran
 let page="dashboard",editClient=null,editProduct=null,editTransaction=null;
 function save(){localStorage.setItem("noverasite_clients",JSON.stringify(clients));localStorage.setItem("noverasite_products",JSON.stringify(products));localStorage.setItem("noverasite_transactions",JSON.stringify(transactions));localStorage.setItem("noverasite_stock_movements",JSON.stringify(movements))}
 function rupiah(n){return "Rp"+Number(n||0).toLocaleString("id-ID")}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showPage(p){page=p;document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));let names={dashboard:"Dashboard",clients:"Data Klien",products:"Katalog Produk",transactions:"Transaksi",stock:"Stok Barang",reports:"Laporan",settings:"Pengaturan",users:"Manajemen Pengguna"};$("pageTitle").textContent=names[p];render()}
 function render(){save();({dashboard,clients:clientPage,products:productPage,transactions:transactionPage,stock:stockPage,reports:reportPage,settings:settingsPage,users:usersPage}[page])()}
 function dashboard(){
