@@ -299,6 +299,35 @@ function settingsPage(){
 }
 function cancelEdit(type){if(type==="client")editClient=null;if(type==="product")editProduct=null;if(type==="transaction")editTransaction=null;render()}
 render();
+function backupNoverasite(){
+  const keys = [
+    "noverasite_clients",
+    "noverasite_products",
+    "noverasite_transactions",
+    "noverasite_stock_movements"
+  ];
+
+  const backup = {};
+
+  keys.forEach(key => {
+    backup[key] = localStorage.getItem(key);
+  });
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "backup-noverasite.json";
+  a.click();
+
+  URL.revokeObjectURL(url);
+  alert("Backup Noverasite berhasil diunduh!");
+ }
 </script>
 </body>
 </html>
