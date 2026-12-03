@@ -21,6 +21,10 @@
 <button class="nav" data-page="stock">Stok Barang</button>
 <button class="nav" data-page="reports">Laporan</button>
 <button class="nav" data-page="settings">Pengaturan</button>
+ <button onclick="showPage('users')">
+  <span>👥</span> Manajemen Pengguna
+ </button>
+ <button class="nav" data-page="users">Manajemen Pengguna</button>
 </aside>
 <main class="main">
 <div class="top"><h1 id="pageTitle">Dashboard</h1><div class="muted">Sistem Administrasi Noverasite</div></div>
@@ -34,10 +38,9 @@ let clients=read("noverasite_clients"),products=read("noverasite_products"),tran
 let page="dashboard",editClient=null,editProduct=null,editTransaction=null;
 function save(){localStorage.setItem("noverasite_clients",JSON.stringify(clients));localStorage.setItem("noverasite_products",JSON.stringify(products));localStorage.setItem("noverasite_transactions",JSON.stringify(transactions));localStorage.setItem("noverasite_stock_movements",JSON.stringify(movements))}
 function rupiah(n){return "Rp"+Number(n||0).toLocaleString("id-ID")}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showPage(p){page=p;document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));let names={dashboard:"Dashboard",clients:"Data Klien",products:"Katalog Produk",transactions:"Transaksi",stock:"Stok Barang",reports:"Laporan",settings:"Pengaturan"};$("pageTitle").textContent=names[p];render()}
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function render(){save();({dashboard,clients:clientPage,products:productPage,transactions:transactionPage,stock:stockPage,reports:reportPage,settings:settingsPage}[page])()}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]
+function showPage(p){page=p;document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));let names={dashboard:"Dashboard",clients:"Data Klien",products:"Katalog Produk",transactions:"Transaksi",stock:"Stok Barang",reports:"Laporan",settings:"Pengaturan",users:"Manajemen Pengguna"};$("pageTitle").textContent=names[p];render()}
+function render(){save();({dashboard,clients:clientPage,products:productPage,transactions:transactionPage,stock:stockPage,reports:reportPage,settings:settingsPage,users:usersPage}[page])()}
 function dashboard(){
 let received=transactions.filter(t=>t.status==="Lunas").reduce((s,t)=>s+t.total,0),due=transactions.filter(t=>t.status==="Belum Lunas").reduce((s,t)=>s+t.total,0);
 let low=products.filter(p=>p.stock!==null&&p.stock!==undefined&&p.stock<=5).length;
@@ -301,6 +304,79 @@ function settingsPage(){
   settingsPage();
  };
 }
+ function usersPage(){
+  const users = JSON.parse(localStorage.getItem("noverasite_users") || "[]");
+
+  $("content").innerHTML = `
+    <div class="panel">
+      <h2>Manajemen Pengguna</h2>
+      <p class="muted">Kelola anggota tim Noverasite.</p>
+
+      <form id="userForm">
+        <label>Nama Pengguna</label>
+        <input id="userName" required placeholder="Nama anggota">
+
+        <label>Email</label>
+        <input id="userEmail" type="email" required placeholder="Email anggota">
+
+        <label>Jabatan</label>
+        <select id="userRole">
+          <option>Admin</option>
+          <option>Staf</option>
+          <option>Pemilik</option>
+        </select>
+
+        <button class="primary" type="submit">Tambah Pengguna</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Daftar Pengguna</h3>
+      <div id="userList"></div>
+    </div>
+  `;
+
+  function renderUsers(){
+    const list = JSON.parse(localStorage.getItem("noverasite_users") || "[]");
+
+    $("userList").innerHTML = list.length
+      ? list.map((u,i)=>`
+        <div class="panel">
+          <b>${u.name}</b>
+          <p>${u.email}</p>
+          <p>Jabatan: ${u.role}</p>
+          <button onclick="deleteUser(${i})">Hapus</button>
+        </div>
+      `).join("")
+      : "<p>Belum ada pengguna.</p>";
+  }
+
+  $("userForm").onsubmit = function(e){
+    e.preventDefault();
+
+    const list = JSON.parse(localStorage.getItem("noverasite_users") || "[]");
+
+    list.push({
+      name: $("userName").value.trim(),
+      email: $("userEmail").value.trim(),
+      role: $("userRole").value
+    });
+
+    localStorage.setItem("noverasite_users", JSON.stringify(list));
+    usersPage();
+  };
+
+  renderUsers();
+}
+
+function deleteUser(index){
+  if(!confirm("Hapus pengguna ini?")) return;
+
+  const list = JSON.parse(localStorage.getItem("noverasite_users") || "[]");
+  list.splice(index,1);
+  localStorage.setItem("noverasite_users", JSON.stringify(list));
+  usersPage();
+   }
 function cancelEdit(type){if(type==="client")editClient=null;if(type==="product")editProduct=null;if(type==="transaction")editTransaction=null;render()}
 render();
 function backupNoverasite(){
