@@ -393,7 +393,12 @@ function deleteUser(index){
   usersPage();
    }
 function cancelEdit(type){if(type==="client")editClient=null;if(type==="product")editProduct=null;if(type==="transaction")editTransaction=null;render()}
-render();
+document.querySelectorAll(".nav").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showPage(button.dataset.page);
+  });
+});
+ render();
 function backupNoverasite(){
   const keys = [
     "noverasite_clients",
