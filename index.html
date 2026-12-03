@@ -110,6 +110,9 @@ function reportPage(){
    <input id="reportMonth" type="month" value="${selected}">
   </div>
   <button class="primary" onclick="applyReport()">Tampilkan Laporan</button>
+  <br><br>
+<label>Pulihkan Data Noverasite:</label>
+<input type="file" accept=".json,application/json" onchange="restoreNoverasite(event)">
   <button class="secondary" onclick="exportReport()">Ekspor CSV</button>
   <button class="secondary" onclick="window.print()">Cetak Laporan</button>
  </div>
