@@ -552,5 +552,29 @@ function backupNoverasite(){
   reader.readAsText(file);
  }
 </script>
+  <script>
+const adminUser = {
+  username: "admin",
+  password: "admin123"
+};
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const username = document.getElementById("loginUsername").value;
+  const password = document.getElementById("loginPassword").value;
+
+  if (username === adminUser.username && password === adminUser.password) {
+    localStorage.setItem("noverasiteLogin", "true");
+    document.getElementById("loginScreen").style.display = "none";
+  } else {
+    document.getElementById("loginError").textContent = "Username atau password salah!";
+  }
+});
+
+if (localStorage.getItem("noverasiteLogin") === "true") {
+  document.getElementById("loginScreen").style.display = "none";
+}
+</script>
 </body>
 </html>
