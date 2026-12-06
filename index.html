@@ -66,6 +66,22 @@ button:hover{
 </style>
 </head>
 <body>
+  <div id="loginScreen" style="position:fixed;inset:0;background:#f4f6fb;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="background:white;padding:30px;border-radius:15px;width:100%;max-width:380px">
+    <h2 style="text-align:center;color:#54269A">NOVERASITE</h2>
+    <p style="text-align:center">Company Admin Login</p>
+    <form id="loginForm">
+      <label>Username</label>
+      <input id="loginUsername" required>
+      <br><br>
+      <label>Password</label>
+      <input id="loginPassword" type="password" required>
+      <br><br>
+      <button class="primary" style="width:100%">Masuk</button>
+      <p id="loginError" style="color:red;text-align:center"></p>
+    </form>
+  </div>
+</div>
   <div class="layout">
 <aside class="sidebar">
 <div class="brand-wrap">
