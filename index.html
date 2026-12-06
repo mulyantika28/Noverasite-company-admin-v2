@@ -577,5 +577,11 @@ if (localStorage.getItem("noverasiteLogin") === "true") {
   document.getElementById("loginScreen").style.display = "none";
 }
 </script>
+  <script>
+function logout() {
+  localStorage.removeItem("noverasiteLogin");
+  location.reload();
+}
+</script>
 </body>
 </html>
