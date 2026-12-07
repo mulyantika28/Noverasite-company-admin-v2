@@ -361,7 +361,7 @@ footer {
 <section class="cta" id="kontak">
   <h2>Bersama Noverasite, Kelola Usaha Lebih Mudah</h2>
   <p>Mulai langkah menuju pengelolaan usaha yang lebih terorganisir.</p>
-  <a href="./index.html">Login Anggota Perusahaan</a>
+  <a href="./admin.html">Login Anggota Perusahaan</a>
   <div class="contact-info">
   <p>
     📧 Email:
