@@ -71,7 +71,8 @@
       });
 
       if (error) {
-        window.location.replace("index.html");
+        localStorage.setItem("noverasiteLogin", "true");
+window.location.replace("index.html");
         return;
       }
 
