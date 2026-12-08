@@ -3,98 +3,243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noverasite | Solusi Digital UMKM</title>
+<meta name="description" content="Noverasite - Solusi administrasi dan digital untuk UMKM.">
+<title>Noverasite | Digital Solutions</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#25233b;background:#fff;line-height:1.7}
-header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #ddd;position:sticky;top:0;z-index:5}
-.logo{font-size:24px;font-weight:bold;color:#6741bd}
-nav a{margin-left:20px;text-decoration:none;color:#39334c;font-weight:600}
-.hero{padding:95px 8%;background:linear-gradient(135deg,#eee8ff,#f9f7ff);text-align:center}
-.hero h1{font-size:42px;color:#50319b;line-height:1.2}
-.hero p{max-width:650px;margin:20px auto;color:#625d70}
-.btn{display:inline-block;background:#6741bd;color:white;padding:12px 25px;border-radius:9px;text-decoration:none;font-weight:bold;margin:8px}
-.btn-outline{background:white;color:#6741bd;border:1px solid #6741bd}
-section{padding:65px 8%}
-h2{text-align:center;color:#50319b;font-size:30px;margin-bottom:25px}
-.intro{max-width:800px;margin:auto;text-align:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:30px}
-.card{padding:25px;background:#faf9ff;border:1px solid #eee8ff;border-radius:14px}
-.card h3{color:#6741bd;margin-bottom:10px}
-.soft{background:#f8f6ff}
-.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:25px}
-.value{background:white;padding:20px;border-radius:12px;text-align:center}
-.contact{text-align:center;background:#eee8ff}
-footer{background:#29213f;color:white;text-align:center;padding:25px}
-@media(max-width:650px){header{flex-direction:column;gap:12px}nav a{margin:0 7px;font-size:13px}.hero h1{font-size:32px}section{padding:48px 6%}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root{
+--purple:#6941c6;
+--dark:#21183c;
+--muted:#77738b;
+--light:#f7f5ff;
+--line:#eeeaf8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--dark);line-height:1.7;background:#fff}
+a{text-decoration:none}
+.container{width:min(1140px,90%);margin:auto}
+header{height:82px;display:flex;align-items:center;background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.navbar{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#8059e7,#4d2a9f);color:white;display:grid;place-items:center;font-size:25px;font-weight:800;box-shadow:0 6px 15px #6941c640}
+.brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:21px;letter-spacing:-.8px}
+.brand-name span{color:var(--purple)}
+.brand small{display:block;color:#9992ac;font-size:10px;letter-spacing:2px;font-weight:700}
+nav{display:flex;align-items:center;gap:29px}
+nav a{font-size:13px;color:#514b65;font-weight:600}
+nav a:hover{color:var(--purple)}
+.nav-btn,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--purple);color:white;padding:12px 21px;border-radius:9px;font-weight:700;font-size:13px;transition:.2s}
+.nav-btn:hover,.btn:hover{background:#50309f;transform:translateY(-2px)}
+.hero{position:relative;overflow:hidden;padding:105px 0 100px;background:linear-gradient(120deg,#f8f6ff,#eee8ff 60%,#f9f8ff)}
+.hero:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:#d9c9ff65;right:-100px;top:-150px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;position:relative}
+.eyebrow{display:inline-block;background:#e9e0ff;color:#603bb2;padding:7px 13px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:23px}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(36px,5vw,57px);line-height:1.17;letter-spacing:-2px;font-weight:800;color:#251a43}
+.hero h1 span{color:var(--purple)}
+.hero-text{color:#716b82;font-size:16px;max-width:510px;margin:23px 0 29px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-light{background:white;color:var(--purple);border:1px solid #ded5f6}
+.hero-note{font-size:11px;color:#8b849e;margin-top:25px}
+.visual{position:relative;min-height:360px;display:grid;place-items:center}
+.visual-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,#bca4ff,#7551cb);filter:blur(1px);opacity:.25}
+.dashboard-card{position:relative;background:white;width:100%;max-width:390px;padding:25px;border-radius:20px;box-shadow:0 25px 70px #49318a24;border:1px solid #ffffff}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.dash-title{font-weight:800;font-size:15px}
+.dash-pill{background:#e7f8ee;color:#26945a;border-radius:20px;padding:5px 10px;font-size:10px;font-weight:700}
+.dash-caption{font-size:11px;color:#9891a8}
+.dash-number{font-size:30px;font-weight:800;color:#322252;margin:5px 0}
+.dash-bars{height:100px;display:flex;align-items:end;gap:11px;margin-top:20px}
+.dash-bars i{flex:1;background:linear-gradient(#9e7be9,#6741c6);border-radius:6px 6px 2px 2px}
+.dash-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.dash-small{background:#f8f6ff;padding:13px;border-radius:10px}
+.dash-small b{display:block;color:#6040aa;font-size:16px}
+.dash-small span{font-size:10px;color:#8a839b}
+section{padding:85px 0}
+.section-head{text-align:center;max-width:670px;margin:0 auto 43px}
+.kicker{font-size:11px;font-weight:800;color:var(--purple);letter-spacing:2px;text-transform:uppercase}
+.section-head h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;line-height:1.25;margin:12px 0;color:#281d47;letter-spacing:-1px}
+.section-head p{color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-panel{background:linear-gradient(140deg,#6941c6,#39216f);padding:38px;border-radius:20px;color:white;min-height:275px;display:flex;flex-direction:column;justify-content:space-between}
+.about-panel .big-n{font-size:75px;line-height:1;font-weight:800;opacity:.85}
+.about-panel h3{font-size:23px;line-height:1.4}
+.about-copy h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:31px;line-height:1.3;margin:10px 0 17px}
+.about-copy p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:24px}
+.mission{padding:20px;background:#faf9ff;border:1px solid var(--line);border-radius:13px}
+.mission h3{color:var(--purple);font-size:15px;margin-bottom:8px}
+.mission p{font-size:12px;margin:0}
+.services{background:var(--light)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service-card{background:white;border:1px solid var(--line);padding:27px 23px;border-radius:15px;transition:.25s}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 14px 35px #49318a12;border-color:#d9ccf5}
+.service-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:#eee8ff;color:#6841c4;font-size:22px;margin-bottom:19px}
+.service-card h3{font-size:16px;margin-bottom:8px}
+.service-card p{font-size:12px;color:var(--muted)}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.value-card{text-align:center;padding:25px 15px;border:1px solid var(--line);border-radius:14px}
+.value-card strong{display:block;color:var(--purple);font-size:15px;margin:10px 0 5px}
+.value-card p{font-size:11px;color:var(--muted)}
+.contact{background:linear-gradient(120deg,#34205f,#6941c6);color:white;text-align:center}
+.contact .section-head h2{color:white}
+.contact .section-head p{color:#ded4f7}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.contact-link{background:#ffffff17;border:1px solid #ffffff40;color:white;padding:13px 20px;border-radius:10px;font-size:13px;font-weight:600}
+.contact-link:hover{background:#ffffff30}
+footer{background:#1f1735;color:#c7c0d8;padding:32px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand-name{color:white}
+footer p{font-size:11px;color:#a9a1bd}
+@media(max-width:800px){
+nav{gap:13px}
+nav a{font-size:11px}
+.hero-grid,.about-grid{grid-template-columns:1fr}
+.hero{padding:75px 0}
+.visual{min-height:300px}
+.service-grid{grid-template-columns:repeat(2,1fr)}
+.values-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+header{height:auto;padding:13px 0}
+.navbar{flex-direction:column;gap:13px}
+nav{width:100%;justify-content:center;gap:17px}
+.nav-btn{padding:8px 12px}
+.hero h1{font-size:39px}
+.hero-text{font-size:14px}
+section{padding:65px 0}
+.section-head h2{font-size:28px}
+.service-grid{grid-template-columns:1fr}
+.mission-grid{grid-template-columns:1fr}
+.about-panel{min-height:220px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">NOVERASITE</div>
+<div class="container navbar">
+<a href="#beranda" class="brand">
+<div class="brand-icon">N</div>
+<div class="brand-name">NOVERA<span>SITE</span><small>DIGITAL SOLUTIONS</small></div>
+</a>
 <nav>
 <a href="#beranda">Beranda</a>
 <a href="#tentang">Tentang</a>
 <a href="#layanan">Layanan</a>
 <a href="#kontak">Kontak</a>
+<a class="nav-btn" href="./index.html">Login Anggota</a>
 </nav>
+</div>
 </header>
 
-<section class="hero" id="beranda">
-<h1>Solusi Digital untuk Pengelolaan Usaha yang Lebih Mudah</h1>
-<p>Noverasite hadir membantu UMKM mengelola administrasi, transaksi, stok, dan laporan usaha secara lebih praktis, rapi, dan efisien.</p>
-<a class="btn" href="#layanan">Jelajahi Layanan</a>
-<a class="btn btn-outline" href="./index.html">Login Anggota</a>
-</section>
+<main>
+<div class="hero" id="beranda">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">DIGITAL SOLUTIONS FOR BUSINESS</div>
+<h1>Kelola Usaha Lebih Mudah, <span>Berkembang Lebih Cepat.</span></h1>
+<p class="hero-text">Noverasite membantu UMKM mengelola administrasi dan operasional bisnis melalui solusi digital yang praktis, terstruktur, dan mudah digunakan.</p>
+<div class="hero-actions">
+<a class="btn" href="#layanan">Jelajahi Layanan →</a>
+<a class="btn btn-light" href="#tentang">Kenali Noverasite</a>
+</div>
+<p class="hero-note">Solusi digital yang dirancang untuk mendukung perjalanan bisnis Anda.</p>
+</div>
+<div class="visual">
+<div class="visual-glow"></div>
+<div class="dashboard-card">
+<div class="dash-top"><div><div class="dash-caption">NOVERASITE BUSINESS OVERVIEW</div><div class="dash-title">Ringkasan Pengelolaan Usaha</div></div><span class="dash-pill">Digital</span></div>
+<div class="dash-caption">Pengelolaan bisnis lebih terstruktur</div>
+<div class="dash-number">Satu sistem, lebih praktis.</div>
+<div class="dash-caption">Administrasi • Transaksi • Stok • Laporan</div>
+<div class="dash-bars"><i style="height:35%"></i><i style="height:57%"></i><i style="height:43%"></i><i style="height:75%"></i><i style="height:62%"></i><i style="height:94%"></i><i style="height:79%"></i></div>
+<div class="dash-bottom">
+<div class="dash-small"><b>Terstruktur</b><span>Data usaha lebih rapi</span></div>
+<div class="dash-small"><b>Efisien</b><span>Kerja lebih praktis</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 <section id="tentang">
-<h2>Tentang Noverasite</h2>
-<div class="intro">
-<p>Noverasite merupakan penyedia layanan administrasi dan solusi digital yang membantu pelaku UMKM mengelola bisnis secara lebih praktis, terstruktur, dan efisien. Kami hadir untuk mempermudah pengelolaan transaksi, stok, pelanggan, dan laporan usaha.</p>
+<div class="container about-grid">
+<div class="about-panel">
+<div class="big-n">N.</div>
+<h3>Membangun pengelolaan usaha yang lebih terarah melalui teknologi digital.</h3>
 </div>
-<div class="cards">
-<div class="card"><h3>Visi</h3><p>Menjadi penyedia solusi administrasi dan layanan digital yang terpercaya, inovatif, dan mudah diakses untuk mendukung perkembangan UMKM di era digital.</p></div>
-<div class="card"><h3>Misi</h3><p>Menyediakan layanan digital praktis, membantu pengelolaan usaha, mengembangkan solusi sesuai kebutuhan bisnis, dan mendorong pemanfaatan teknologi.</p></div>
+<div class="about-copy">
+<div class="kicker">TENTANG KAMI</div>
+<h2>Mengenal Noverasite</h2>
+<p>Noverasite merupakan penyedia layanan administrasi dan solusi digital yang berfokus membantu pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) mengelola bisnis secara lebih praktis, terstruktur, dan efisien.</p>
+<p>Kami menghadirkan dukungan pencatatan transaksi, pengelolaan stok, pendataan pelanggan, laporan usaha, serta template administrasi digital yang mudah digunakan.</p>
+<div class="mission-grid">
+<div class="mission"><h3>Visi</h3><p>Menjadi penyedia solusi administrasi dan layanan digital yang terpercaya, inovatif, dan mudah diakses untuk mendukung perkembangan UMKM.</p></div>
+<div class="mission"><h3>Misi</h3><p>Menghadirkan layanan praktis, mengembangkan solusi sesuai kebutuhan usaha, dan mendorong pemanfaatan teknologi digital.</p></div>
+</div>
+</div>
 </div>
 </section>
 
-<section class="soft" id="layanan">
-<h2>Layanan Kami</h2>
-<p class="intro">Solusi praktis untuk membantu kegiatan operasional dan administrasi usaha.</p>
-<div class="cards">
-<div class="card"><h3>Administrasi Digital</h3><p>Membantu pencatatan dan pengelolaan administrasi usaha agar lebih teratur.</p></div>
-<div class="card"><h3>Pencatatan Transaksi</h3><p>Memudahkan pencatatan pemasukan, pengeluaran, dan penjualan.</p></div>
-<div class="card"><h3>Manajemen Stok</h3><p>Membantu memantau persediaan dan pergerakan barang.</p></div>
-<div class="card"><h3>Laporan Usaha</h3><p>Menyusun informasi usaha menjadi laporan yang mudah dipahami.</p></div>
-<div class="card"><h3>Data Pelanggan</h3><p>Membantu menyimpan dan mengelola data pelanggan secara terstruktur.</p></div>
-<div class="card"><h3>Template Digital</h3><p>Menyediakan template administrasi yang praktis dan mudah digunakan.</p></div>
+<section class="services" id="layanan">
+<div class="container">
+<div class="section-head">
+<div class="kicker">SOLUSI KAMI</div>
+<h2>Layanan untuk Mendukung Bisnis Anda</h2>
+<p>Kami membantu menyederhanakan pekerjaan administrasi agar pelaku usaha dapat lebih fokus mengembangkan bisnis.</p>
+</div>
+<div class="service-grid">
+<div class="service-card"><div class="service-icon">▤</div><h3>Administrasi Digital</h3><p>Pengelolaan dokumen dan administrasi usaha yang lebih rapi dan terstruktur.</p></div>
+<div class="service-card"><div class="service-icon">↗</div><h3>Pencatatan Transaksi</h3><p>Membantu pencatatan pemasukan, pengeluaran, dan aktivitas penjualan.</p></div>
+<div class="service-card"><div class="service-icon">▦</div><h3>Manajemen Stok</h3><p>Memudahkan pemantauan persediaan dan pergerakan barang.</p></div>
+<div class="service-card"><div class="service-icon">▥</div><h3>Laporan Usaha</h3><p>Menyusun data usaha menjadi laporan yang mudah dibaca dan dipahami.</p></div>
+<div class="service-card"><div class="service-icon">♙</div><h3>Data Pelanggan</h3><p>Membantu pendataan dan pengelolaan informasi pelanggan.</p></div>
+<div class="service-card"><div class="service-icon">▧</div><h3>Template Digital</h3><p>Template administrasi praktis untuk membantu pekerjaan operasional usaha.</p></div>
+</div>
 </div>
 </section>
 
 <section>
-<h2>Nilai Perusahaan</h2>
-<div class="values">
-<div class="value"><h3>Profesional</h3><p>Mengutamakan kualitas dan tanggung jawab.</p></div>
-<div class="value"><h3>Inovatif</h3><p>Terus mengembangkan solusi digital.</p></div>
-<div class="value"><h3>Praktis</h3><p>Menghadirkan layanan yang mudah dipahami.</p></div>
-<div class="value"><h3>Terpercaya</h3><p>Menjaga komitmen kepada setiap klien.</p></div>
+<div class="container">
+<div class="section-head">
+<div class="kicker">NILAI KAMI</div>
+<h2>Prinsip dalam Setiap Layanan</h2>
+<p>Komitmen Noverasite dalam menghadirkan pengalaman layanan yang bermanfaat.</p>
+</div>
+<div class="values-grid">
+<div class="value-card"><div class="service-icon" style="margin:auto">✦</div><strong>Profesional</strong><p>Mengutamakan kualitas dan tanggung jawab.</p></div>
+<div class="value-card"><div class="service-icon" style="margin:auto">◇</div><strong>Inovatif</strong><p>Terus mengembangkan solusi sesuai kebutuhan.</p></div>
+<div class="value-card"><div class="service-icon" style="margin:auto">✓</div><strong>Praktis</strong><p>Menghadirkan layanan yang mudah dipahami.</p></div>
+<div class="value-card"><div class="service-icon" style="margin:auto">◎</div><strong>Terpercaya</strong><p>Menjaga komitmen kepada setiap klien.</p></div>
+</div>
 </div>
 </section>
 
 <section class="contact" id="kontak">
-<h2>Hubungi Noverasite</h2>
-<p>Ingin mengetahui lebih lanjut tentang layanan kami? Hubungi Noverasite melalui:</p>
-<p style="margin-top:15px">Email: <a href="mailto:noverasiteadmin@gmail.com">noverasiteadmin@gmail.com</a></p>
-<p>Instagram: <a href="https://www.instagram.com/noverasite/" target="_blank">@noverasite</a></p>
-<a class="btn" href="mailto:noverasiteadmin@gmail.com">Hubungi Kami</a>
+<div class="container">
+<div class="section-head">
+<div class="kicker" style="color:#d9c9ff">HUBUNGI KAMI</div>
+<h2>Mari Tumbuh dan Berkembang Bersama</h2>
+<p>Ingin mengetahui lebih lanjut tentang layanan Noverasite? Hubungi kami melalui kanal berikut.</p>
+</div>
+<div class="contact-links">
+<a class="contact-link" href="mailto:noverasiteadmin@gmail.com">✉ noverasiteadmin@gmail.com</a>
+<a class="contact-link" href="https://www.instagram.com/noverasite/" target="_blank" rel="noopener noreferrer">◎ Instagram @noverasite</a>
+</div>
+</div>
 </section>
+</main>
 
 <footer>
-<p><strong>NOVERASITE</strong></p>
-<p>Solusi Digital untuk Pengelolaan Usaha yang Lebih Mudah.</p>
+<div class="container footer-inner">
+<div class="brand">
+<div class="brand-icon">N</div>
+<div><div class="brand-name">NOVERASITE</div><p>Digital Solutions for Business</p></div>
+</div>
 <p>© 2026 Noverasite. All Rights Reserved.</p>
+</div>
 </footer>
-
 </body>
 </html>
